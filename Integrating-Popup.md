@@ -11,7 +11,7 @@ You can get the sample code from [here](https://github.com/hotmobmobile/hotmob-a
 
 # Basic Integration
 
-1.) Create the HotmobManagerListener for the callback method in ```onCreate()```.
+1.) Create the HotmobManagerListener for the callback method in ```onCreate()``` of the first activity.
 ```java
 HotmobManagerListener listener = new HotmobManagerListener() {
      @Override
@@ -21,7 +21,7 @@ HotmobManagerListener listener = new HotmobManagerListener() {
 };
 ```
 
-2.) Request the HotmobBanner in ```onCreate()``` after the HotmobManagerListener was created.
+2.) Request the HotmobBanner in ```onCreate()``` of the first activity after the HotmobManagerListener was created.
 ```java
 HotmobManager.getPopup(getActivity(), listener, identifier, adCode, true);
 ```
