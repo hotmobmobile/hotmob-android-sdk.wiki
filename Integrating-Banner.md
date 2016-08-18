@@ -3,6 +3,7 @@ This document describes the detail process of integrating the Hotmob banner into
 
 # Prerequisites
 * Integrated Hotmob Android SDK into your application project.
+* Please make sure you have integrated Activity-Based & Fragment-based (if any) handling. (Including the Activities / Fragments does not contain banner.) You can refer to [Getting Started](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Getting-Started#integrate-hotmob-android-sdk-in-activity-based-application) for the integration steps.
 * Please contact Hotmob to obtain corresponding Ad Code for your integration.
 
 # Sample Code
@@ -11,7 +12,7 @@ You can get the sample code from [here](https://github.com/hotmobmobile/hotmob-a
 
 # Basic Integration
 
-1.) Create the HotmobManagerListener for the callback method.
+1.) Create the ```HotmobManagerListener``` object for the callback method.
 ```java
 HotmobManagerListener listener = new HotmobManagerListener() {
      @Override
@@ -22,20 +23,20 @@ HotmobManagerListener listener = new HotmobManagerListener() {
 ```
 
 2.) Request the HotmobBanner  
-
-For Activity-based application:  
+For adding a banner into an Activity:  
 ```java
-View bottomBannerView = HotmobManager.getBanner(getActivity(), listener, HotmobManager.getScreenWidth(getActivity()), identifier, adCode);
+View bottomBannerView = HotmobManager.getBanner(activity, listener, width, identifier, adCode);
 ```
 
-For Fragment-based application:  
+For adding a banner into a Fragment:  
 ```java
-View bottomBannerView = HotmobManager.getBanner(fragment, listener, HotmobManager.getScreenWidth(fragment.getActivity()), identifier, adCode);
+View bottomBannerView = HotmobManager.getBanner(fragment, listener, width, identifier, adCode);
 ```
 
 **Note:**  
-i. For identifier, you can set any String value into identifier. It is recommended to use use a different identifier value for each banner.  
-ii. For adCode, please contact Hotmob to obtain suitable ad code.
+i. For ```identifier```, you can set any String value into identifier. It is recommended to use use a different identifier value for each banner.  
+ii. For ```adCode```, please contact Hotmob to obtain suitable ad code.  
+iii. For ```width```, it is recommended to use ```HotmobManager.getScreenWidth(activity)``` or ```HotmobManager.getScreenWidth(fragment.getActivity())``` if the banner width is equal to screen width. Otherwise, you should input a value in pixel.
 
 3.) Integrate callback method `didLoadBanner()`: This function will be called when the HotmobBanner is ready. Add the banner into the current view as a subview.
 ```java
@@ -69,19 +70,6 @@ public void onResizeBanner(View bannerView) {
 }
 ```
 
-7.) when your project is fragment base application. please follow the instruction to integrate banner.
-```java
-//In onActivityCreated(), add the following line before you call HotmobManager.getBanner() :
-HotmobManager.setCurrentFragment(this);
-
-//In onActivityCreated(), add the following line after you call HotmobManager.getBanner() :
-HotmobHandler.getInstance(this.getActivity()).onFragmentViewCreated();
-
-//In onResume(), add the following line after the super.onResume();
-HotmobManager.setCurrentFragment(this);
-HotmobHandler.getInstance(this.getActivity()).onResume();
-```
-
 # Banner in ListView
 To create the Hotmob Banner in ListView, please refer to the steps in "[Basic Integration](#basic-integration)", and add the following additional steps:
 
@@ -106,13 +94,14 @@ private void updateBannerPosition(){
     HotmobManager.updateBannerPosition(this.getActivity());
 }
 ```
+
 # Ads Reloading
 Hotmob SDK handles banner reload for the following situation:
 * Resuming the application
 * After Closing Hotmob Popup
 * After Closing Hotmob In-app Browser
 
-For refreshing the banner outside the above situation, you should add the following lines at the place you wish to reload banner.
+For refreshing the banner outside the above situation, you should add the following codes at the place you wish to reload banner.
 ```java
  public static void refreshBanner(View bannerView);
 ```
@@ -120,7 +109,7 @@ For refreshing the banner outside the above situation, you should add the follow
 Once the function is called, the banner will reload immediately.
 
 Hotmob suggests reload the banner in the following situation:
-* Refresh the page
+* Refresh the content of the page
 * Changing between tabs
 * Changing categories by pressing button.
 
