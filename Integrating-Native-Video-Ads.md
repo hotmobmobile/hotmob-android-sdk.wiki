@@ -58,11 +58,24 @@ Hotmob Native Video Ads can play the Video Ads with sound playing. When there is
 
 When Native Video Ads need to play sound or stop play sound the following callback will fired. Affiliate should pause audio streaming in your application.
 
+Hotmob SDK provides two callback methods for handling sound overlapping
+
+```hotmobBannerIsReadyChangeSoundSettings(boolean isSoundEnable)``` - Called when the sound settings of video banner or popup changes.
+
 ```java
 @Override
-public void didVideoPlayerMuteStatusChanged(HotmobController controller, boolean isMute){
+public void hotmobBannerIsReadyChangeSoundSettings(boolean isSoundEnable) {
     // Add your implementation here.
 }
 ```
 
-If that have any question on this part. Please contact us.
+```hotmobBannerIsChangeToFullscreenMode(boolean isChangeToFullscreenMode)``` - Called when the video banner or popup entered or dismiss fullscreen mode.
+
+```java
+@Override
+public void hotmobBannerIsChangeToFullscreenMode(boolean isChangeToFullscreenMode) {
+    // Add your implementation here.
+}
+```
+
+If there is any question on this part. Please contact us.
