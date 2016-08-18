@@ -28,7 +28,7 @@ HotmobManagerListener listener = new HotmobManagerListener() {
 HotmobManager.getPopup(getActivity(), listener, identifier, adCode, true);
 ```
 
-**Note:** 
+**Note:**  
 i. For ```identifier```, you can set any String value into identifier. It is recommended to use use a different identifier value for each banner.  
-ii. For ```adCode```, please contact Hotmob to obtain suitable ad code.
+ii. For ```adCode```, please contact Hotmob to obtain suitable ad code.  
 iii. For the ```true``` value in the fifth input parameters, Hotmob suggests to keep it in ```true``` if the application has only one popup.
