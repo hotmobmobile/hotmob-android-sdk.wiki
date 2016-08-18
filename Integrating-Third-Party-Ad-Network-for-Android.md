@@ -35,7 +35,7 @@ You can get the sample code from [here](https://github.com/hotmobmobile/hotmob-a
     * Class Name: com.hotmob.mediation.HotmobCustomEventBanner
   * Orientation: Any
   * Custom fields: [Leave it empty]  
-  ![](http://support.hot-mob.com/docs/wp-content/uploads/2015/01/Screen-Shot-2015-01-06-at-5.11.07-pm.png)
+  ![](http://download.hot-mob.com/Screen%20Shot%202016-08-04%20at%203.17.20%20PM.png)
 8. Once the creative was created and and activated, the order will become in ready state. You need to wait for around 24 hours until the order was changed to delivering state.  
 After the order was changed to delivering state, you can see the result of mediation.
 
@@ -63,8 +63,8 @@ After the order was changed to delivering state, you can see the result of media
     * Label: [Leave blank]
     * Class Name: com.hotmob.mediation.HotmobCustomEventInterstitial
   * Orientation: Any
-  * Custom fields: [Leave it empty]
-  ![](http://support.hot-mob.com/docs/wp-content/uploads/2015/01/Screen-Shot-2015-01-06-at-5.11.07-pm.png)
+  * Custom fields: [Leave it empty]  
+  ![](http://download.hot-mob.com/Screen%20Shot%202016-08-04%20at%203.11.59%20PM.png)
 8. Once the creative was created and and activated, the order will become in ready state. You need to wait for around 24 hours until the order was changed to delivering state.  
 After the order was changed to delivering state, you can see the result of mediation.
 
