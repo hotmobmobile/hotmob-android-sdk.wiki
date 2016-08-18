@@ -1,12 +1,16 @@
 SDK Life-Cycle
 ===
+###For Activity-based Application###
+![](http://download.hot-mob.com/android_lifecycle_flow_activity.png?_=6789)  
 
-![](http://download.hot-mob.com/Hotmob%20SDK%20Life%20Cycle.png)
+###For Fragment-based Application###
+![](http://download.hot-mob.com/android_lifecycle_flow_fragment.png?_=1234)
+
+###Hotmob SDK Lifecycle###
+![](http://download.hot-mob.com/Hotmob%20SDK%20Life%20Cycle.png?_=4568)
 
 Functions Usage
 ===
-
-
 ```java
 public static void start(Activity context)
 ```
@@ -85,7 +89,6 @@ public void openInternalCallback(View bannerView, String url) {}
 ```
 Calls if "Click to Interal" action detected.
 
-
 ```java
 public void willShowInAppBrowser(View bannerView) {}
 ```
@@ -112,6 +115,10 @@ public void hotmobBannerIsReadyChangeSoundSettings(boolean isSoundEnable) {}
 ```
 Calls if Hotmob SDK need to change sound settings.
 
+```java
+public void hotmobBannerIsChangeToFullscreenMode(boolean isChangeToFullscreenMode) {}
+```
+Calls if Hotmob Instant Video Popup or Native Video Banner requires fullscreen mode.
 
 ```java
 public void onResizeBanner(View bannerView){}
