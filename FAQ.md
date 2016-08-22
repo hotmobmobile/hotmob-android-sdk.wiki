@@ -1,3 +1,49 @@
+# Additional Handling for Layout Misalignment in Native Video Banner Fullscreen Mode
+
+If you found the following layout misalignment in Native Video Banner fullscreen mode, you should do the following additional implementation:  
+![](http://download.hot-mob.com/Screenshot_20160822-195037.png)
+![](http://download.hot-mob.com/Screenshot_20160822-195210.png)
+
+1.) In the HotmobManagerListener object for banner, add the following codes:
+```java
+@Override
+public void hotmobBannerIsChangeToFullscreenMode(boolean isChangeToFullscreenMode) {
+    if (isChangeToFullscreenMode) {
+        final Handler handler = new Handler();
+        handler.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                ViewGroup rootView = (ViewGroup)activity.getWindow().getDecorView().getRootView();
+                FrameLayout contentLayout = (FrameLayout)rootView.findViewById(android.R.id.content);
+
+                for (int i = 0; i < contentLayout.getChildCount(); i++) {
+                    View subviewLevel1 = contentLayout.getChildAt(i);
+
+                    if (subviewLevel1.getClass().equals(RelativeLayout.class)) {
+                        for (int j = 0; j < ((RelativeLayout)subviewLevel1).getChildCount(); j++) {
+                            View subviewLevel2 = ((RelativeLayout)subviewLevel1).getChildAt(j);
+
+                            try {
+                                if (subviewLevel2.getClass().equals(Class.forName("com.hotmob.sdk.core.view.HotmobVideoView"))) {
+                                    contentLayout.removeView(subviewLevel1);
+                                    activity.getWindow().addContentView(subviewLevel1, new RelativeLayout.LayoutParams(RelativeLayout.LayoutParams.MATCH_PARENT, RelativeLayout.LayoutParams.MATCH_PARENT));
+                                }
+                            } catch (ClassNotFoundException e) {
+                                e.printStackTrace();
+                            }
+                        }
+                    }
+                }
+            }
+        }, 100);
+    }
+}
+```
+2.) Build and run the application again.
+
+The expected result will be shown as below:  
+![](http://download.hot-mob.com/Screenshot_20160822-201414.png)
+
 # Handling of NoClassDefFound exception after integrating Hotmob Android SDK v4.1.2 into Eclipse project
 
 If NoClassDefFound exception found after integrating Hotmob Android SDK v4.1.2 into Eclipse project, please make the following changes:
