@@ -95,6 +95,93 @@ Code Fragment:
     mAdView.loadAd(adRequest);
 ```
 
+# Handling on Native Video Banner & Instant Video Popup
+## Handling of disable hardware acceleration for a specified view
+For Native Video Ads in Android, TextureView is used for showing Video content. According to [Android developer site](http://developer.android.com/reference/android/view/TextureView.html), hardware acceleration is required for TextureView. 
+
+If there is any need to disable hardware acceleration, according to [Android developer site](http://developer.android.com/guide/topics/graphics/hardware-accel.html), you can control the hardware acceleration at the following levels: 
+* Application
+* Activity
+* Window
+* View
+
+We recommended to disable hardware acceleration in View level only so that Native Video Ads can still be shown properly.
+
+For View Level, you can disable hardware acceleration for an individual view at runtime with the following code:
+```java
+myView.setLayerType(View.LAYER_TYPE_SOFTWARE, null);
+```
+
+## Handling Native Video Ads auto-pause while scroll-off screen
+If want to have the auto play or pause function when scroll-on or scroll-off screen can reference the following coding.
+
+If the superview of the banner can use OnScrollListener, the banner need to have the auto play or pause function.
+```java
+listView.setOnScrollListener(new AbsListView.OnScrollListener() {
+    @Override
+    public void onScrollStateChanged(AbsListView view, int scrollState) {
+
+    }
+
+    @Override
+    public void onScroll(AbsListView view, int firstVisibleItem, int visibleItemCount, int totalItemCount) {
+        updateBannerPosition();
+    }
+});
+```
+
+Also create a new method to send broadcast message to Hotmob SDK for updating banner position:
+```java
+    private void updateBannerPosition(){
+        Intent intent = new Intent(HotmobManager.HotmobVideoPlayerBannerPositionNotification);
+        LocalBroadcastManager.getInstance(this.getActivity().getApplicationContext()).sendBroadcast(intent);
+    }
+```
+
+## Avoid audio source overlapping
+Hotmob Native Video Ads can play the Video Ads with sound playing. When there is other audio source playing sound, the sounds from Native Video Ads and the audio source will be overlapped.
+
+When Native Video Ads need to play sound or stop play sound the following callback will fired. Affiliate should pause audio streaming in your application.
+
+Here is the guideline for adding sound handling into your application:
+
+1.) Create ```createLocalBroadcastReceiver()``` method to create a local broadcast receiver.
+```java
+    private void createLocalBroadcastReceiver() {
+        IntentFilter filter = new IntentFilter(HotmobManager.HotmobVideoPlayerExpandFullscreenNotification);
+        filter.addAction(HotmobManager.HotmobVideoPlayerCollapseFullscreenNotification);
+
+        if (mBroadcastReceiver == null) {
+            mBroadcastReceiver = new BroadcastReceiver() {
+                @Override
+                public void onReceive(Context context, Intent intent) {
+                    String actionName = intent.getAction();
+                    if (actionName.equals(HotmobManager.HotmobVideoPlayerExpandFullscreenNotification)) {
+                        // Add implementation to pause your video
+                    } else if (actionName.equals(HotmobManager.HotmobVideoPlayerCollapseFullscreenNotification)) {
+                        // Add implementation to resume playing your video
+                    }
+                }
+            };
+        }
+
+        LocalBroadcastManager.getInstance(this.getActivity().getApplicationContext()).registerReceiver(mBroadcastReceiver, filter);
+
+    }
+```
+
+2.) At ```onResume()```, call ```createLocalBroadcastReceiver()```.
+
+3.) Create ```destroyLocalBroadcastManager()``` to destroy the local broadcast receiver
+```java
+    private void destroyLocalBroadcastManager() {
+        LocalBroadcastManager.getInstance(this.getActivity().getApplicationContext()).unregisterReceiver(mBroadcastReceiver);
+        mBroadcastReceiver = null;
+    }
+```
+
+4.) At ```onPause()```, call ```destroyLocalBroadcastManager()```
+
 # Best Practice
 Every app developers should ensure that the Hotmob Banner and Popup must match the following requirements:
 
