@@ -99,9 +99,6 @@ If your application is in Fragment-based, you should refer to [Integrate the Hot
 1.) Add ```HotmobManager.setCurrentFragment(this);``` before the place ```HotmobBanner.getBanner()``` called.  
 If the Fragment does not contain ```HotmobBanner.getBanner()```, add ```HotmobManager.setCurrentFragment(this);``` into ```onCreateView()``` of the Fragment.
 
-2.) Add ```HotmobHandler.getInstance(this.getActivity()).onFragmentViewCreated();``` after the place ```HotmobBanner.getBanner()``` called.
-If the Fragment does not contain ```HotmobBanner.getBanner()```, add ```HotmobHandler.getInstance(this.getActivity()).onFragmentViewCreated();``` into ```onActivityCreated``` of the Fragment.
-
 ```java
 public class BaseFragment extends Fragment{
     @Override
@@ -110,16 +107,7 @@ public class BaseFragment extends Fragment{
         
         return super.onCreateView(inflater, container, savedInstanceState);
     }
-
-    @Override
-    public void onActivityCreated(Bundle savedInstanceState) {
-        super.onActivityCreated(savedInstanceState);
-
-        HotmobManager.getBanner(this, listener, HotmobManager.getScreenWidth(this.getActivity()), identifier, adCode);
-
-        HotmobHandler.getInstance(this.getActivity()).onFragmentViewCreated();
-    }
 }
 ```
 
-When affiliate using third-party library as BaseFragment please following the above guideline to modify the Library.
+When affiliate using a third-party library as BaseFragment please following the above guideline to modify the Library.
