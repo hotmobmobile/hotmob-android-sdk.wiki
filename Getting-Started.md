@@ -108,6 +108,19 @@ public class BaseFragment extends Fragment{
         return super.onCreateView(inflater, container, savedInstanceState);
     }
 }
+
+...
+
+public class MainFragment extends BaseFragment {
+    private View bannerView;
+    ...
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        super.onCreateView(inflater, container, savedInstanceState);
+        bannerView = HotmobManager.getBanner(this, bannerListener, HotmobManager.getScreenWidth(getActivity()), "main_banner", "hotmob_uat_android_image_inapp_banner", false);
+    }
+}
+
+
 ```
 
 When affiliate using a third-party library as BaseFragment please following the above guideline to modify the Library.
