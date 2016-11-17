@@ -87,3 +87,16 @@ To:
     android:configChanges="keyboardHidden|orientation|screenSize"
     android:screenOrientation="portrait" />
 ```
+
+# Back button not working properly when Video Ads in fullscreen (not backing to app)
+Override the  onBackPressed method as below in your Activity:
+```java
+@Override
+    public void onBackPressed() {
+        if (HotmobManager.isHotmobBannerOverlappedOnWindow(this) || HotmobHandler.getInstance(this).hotmobBackButtonPressed()) {
+             HotmobHandler.getInstance(this).onBackPressed();
+        } else {
+            super.onBackPressed();
+        }
+    }
+```
