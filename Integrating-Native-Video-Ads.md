@@ -69,13 +69,4 @@ public void hotmobBannerIsReadyChangeSoundSettings(boolean isSoundEnable) {
 }
 ```
 
-```hotmobBannerIsChangeToFullscreenMode(boolean isChangeToFullscreenMode)``` - Called when the video banner or popup entered or dismiss fullscreen mode.
-
-```java
-@Override
-public void hotmobBannerIsChangeToFullscreenMode(boolean isChangeToFullscreenMode) {
-    // Add your implementation here.
-}
-```
-
 If there is any question on this part. Please contact us.
