@@ -116,11 +116,14 @@ public void hotmobBannerIsReadyChangeSoundSettings(boolean isSoundEnable) {}
 Calls if Hotmob SDK need to change sound settings.
 
 ```java
-public void hotmobBannerIsChangeToFullscreenMode(boolean isChangeToFullscreenMode) {}
-```
-Calls if Hotmob Instant Video Popup or Native Video Banner requires fullscreen mode.
-
-```java
 public void onResizeBanner(View bannerView){}
 ```
 Calls if HotmobBanner is ready to resize. That may affect the affiliate layout.
+
+Deprecated method
+===
+
+```java
+public void hotmobBannerIsChangeToFullscreenMode(boolean isChangeToFullscreenMode) {}
+```
+Calls if Hotmob Instant Video Popup or Native Video Banner requires fullscreen mode.
