@@ -79,9 +79,15 @@ And add the following lines inside the <application> tag of the manifest:
      android:screenOrientation="sensor"
      android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen" />
 ```
+
 #### Dependencies Required
+
 Make sure your project includes the following dependencies for HotmobSDK to work properly.
+
 com.google.android.gms:play-services-ads:11.4.2 or above
+
 com.squareup.retrofit2:retrofit:2.3.0 or above
+
 com.squareup.retrofit2:converter-gson:2.3.0 or above
+
 com.squareup.okhttp3:logging-interceptor:3.4.1 or above
