@@ -2,55 +2,34 @@
 This document describes the detailed process of integrating the Hotmob SDK with your mobile application. If you have any questions, don't hesitate to email us at sdk.support@hot-mob.com
 
 Here are the basic integration steps:  
-1. Download the Hotmob SDK  
-2. Add the SDK into your project.  
-3. Create and enable banner and/or popup ads.  
+1.) Add Hotmob repositories in your project gradle.
+```groovy
+repositories {
+    maven {
+        credentials {
+            username <Hotmob_provided_username>
+            password <Hotmob_provided_password>
+        }
+        url "http://sdk.hot-mob.com/artifactory/libs-release-local"
+    }
+}
+```
+You need to request for unique credentials for Hotmob repositories per application. It is not recommended to use Hotmob testing account in our example provided.
+
+2.) Import HotmobSDK dependency.
+```groovy
+dependencies {
+    compile 'com.hotmob.sdk:hotmob_android_sdk:4.3.0'
+}
+```
+
+3.) Create and enable banner and/or popup ads.  
 
 If you implement Hotmob Android SDK into an Eclipse project. Please refer to [Implementation guide for Eclipse](Implementation-guide-for-Eclipse/).
 
-# Download the Hotmob Android SDK
-The current version of the SDK is v4.1.4.
-Download the latest SDK [here](https://github.com/hotmobmobile/hotmob-android-sdk/archive/master.zip).
-
 # Integrate Hotmob Android SDK in Activity-based Application
 
-1.) Import the SDK into project
-
-2.) Modify Manifest XML
-Open AndroidManifest.xml from your project. Add the following lines inside the <manifest> tag of the manifest:
-```xml
-<uses-permission android:name="android.permission.INTERNET" />
-<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-<uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
-```
-And add the following lines inside the ```<application>``` tag of the manifest:
-```xml
-<meta-data
-    android:name="com.google.android.gms.version"
-    android:value="@integer/google_play_services_version" />
-
-<activity
-    android:name="com.hotmob.sdk.core.activity.HotmobPopupActivity"
-    android:configChanges="keyboardHidden|orientation|screenSize"
-    android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-<activity
-    android:name="com.hotmob.sdk.inapp.activity.HotmobBrowserActivity"
-    android:configChanges="keyboardHidden|orientation|screenSize"
-    android:launchMode="singleTop"
-    android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-<activity
-    android:name="com.hotmob.sdk.video.activity.HotmobVideoAdsActivity"
-    android:configChanges="keyboardHidden|orientation|screenSize"
-    android:screenOrientation="user"
-    android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-<activity
-    android:name="com.hotmob.sdk.video.activity.HotmobVideoPlayerActivity"
-    android:configChanges="keyboardHidden|orientation|screenSize"
-    android:launchMode="singleTop"
-    android:screenOrientation="sensor"
-    android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen" />
-```
-3.) Override the BaseActivity and extent the BaseActivity on **All Activity in the Project**. Please note that when affiliate using third-party library as BaseActivity also need to follow this guideline to modify the Library.
+Override the BaseActivity and extent the BaseActivity on **All Activity in the Project**. Please note that when affiliate using third-party library as BaseActivity also need to follow this guideline to modify the Library.
 
 ```java
 public class BaseActivity extends Activity{
