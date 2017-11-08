@@ -9,6 +9,8 @@ This guides shows you how to install Hotmob Android SDK into your project.
 
 ### Installation
 
+Before installation, you need to request the latest HotmobSDK module from Hotmob. The module is not opened for public due to the deprecation of Eclipse support.
+
 #### Install Hotmob SDK
 
 1.) Download and extract Hotmob Android SDK
