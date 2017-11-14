@@ -89,7 +89,7 @@ To:
 ```
 
 # Back button not working properly when Video Ads in fullscreen (not backing to app)
-Override the  onBackPressed method as below in your Activity:
+Override the onBackPressed method as below in your Activity:
 ```java
 @Override
     public void onBackPressed() {
@@ -99,4 +99,11 @@ Override the  onBackPressed method as below in your Activity:
             super.onBackPressed();
         }
     }
+```
+
+# How to mute a video ad before starting my own audio channel?
+Broadcast this Hotmob notification to mute all unmute video ads.
+```java
+Intent intent = new Intent("kHotmobVideoAdsBannerShouldMuteNotification");
+LocalBroadcastManager.getInstance(context).sendBroadcast(intent);
 ```
