@@ -88,6 +88,8 @@ listView.setOnScrollListener(new AbsListView.OnScrollListener() {
 });
 ```
 
+Please refer to the exmaple app for more details on the implementation of Banner inside a [ListView](https://github.com/hotmob-kenwong/hotmob-android-sdk/tree/master/AndroidStudio/Example/HotmobAndroidSDK4.0Example/HotmobAndroidSDKExample/src/main/java/com/hotmob/android/example/listview), [RecycleView](https://github.com/hotmob-kenwong/hotmob-android-sdk/tree/master/AndroidStudio/Example/HotmobAndroidSDK4.0Example/HotmobAndroidSDKExample/src/main/java/com/hotmob/android/example/recycleview) and [ScrollView](https://github.com/hotmob-kenwong/hotmob-android-sdk/tree/master/AndroidStudio/Example/HotmobAndroidSDK4.0Example/HotmobAndroidSDKExample/src/main/java/com/hotmob/android/example/srcollview).
+
 2.) Also create a new method to notify HotmobManager for updating banner position:
 ```java
 private void updateBannerPosition(){
@@ -103,7 +105,7 @@ Hotmob SDK handles banner reload for the following situation:
 
 For refreshing the banner outside the above situation, you should add the following codes at the place you wish to reload banner.
 ```java
- public static void refreshBanner(View bannerView);
+HotmobManager.refreshBanner(bannerView);
 ```
 
 Once the function is called, the banner will reload immediately.
