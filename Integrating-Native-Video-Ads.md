@@ -41,16 +41,9 @@ listView.setOnScrollListener(new AbsListView.OnScrollListener() {
 
     @Override
     public void onScroll(AbsListView view, int firstVisibleItem, int visibleItemCount, int totalItemCount) {
-        updateBannerPosition();
+        HotmobManager.updateBannerPosition(activity);
     }
 });
-```
-
-Also create a new method to notify HotmobManager for updating banner position:
-```java
-    private void updateBannerPosition(){
-        HotmobManager.updateBannerPosition(this.getActivity());
-    }
 ```
 
 # Avoid audio source overlapping
