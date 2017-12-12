@@ -14,12 +14,12 @@ repositories {
     }
 }
 ```
-You need to request for unique credentials for Hotmob repositories per application. It is not recommended to use Hotmob testing account in our example provided.
+You need to request for unique credentials for Hotmob repositories per application.
 
 2.) Import HotmobSDK dependency.
 ```groovy
 dependencies {
-    compile 'com.hotmob.sdk:hotmob_android_sdk:4.3.0'
+    compile 'com.hotmob.sdk:hotmob_android_sdk:4.4.0'
 }
 ```
 
@@ -85,6 +85,13 @@ public class BaseFragment extends Fragment{
         HotmobManager.setCurrentFragment(this);
         
         return super.onCreateView(inflater, container, savedInstanceState);
+    }
+
+    @Override
+    public void onResume() {
+        HotmobManager.setCurrentFragment(this);
+
+        super.onResume();
     }
 }
 
