@@ -1,6 +1,6 @@
 **[Home](https://github.com/hotmobmobile/hotmob-android-sdk/wiki)**<br/>
 
-# Hotmob Android SDK v5 (Upcoming)
+## Hotmob Android SDK v5 (Upcoming)
 
 #### Hotmob Android SDK v4
 * [Getting Started](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Getting-Started)
