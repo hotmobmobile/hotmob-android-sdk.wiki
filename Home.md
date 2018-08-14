@@ -1,18 +1,17 @@
-## Getting Started  
-  * [Getting Started](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Getting-Started)
-  * [Implementation guide for Eclipse](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Implementation-guide-for-Eclipse)
+# Hotmob
+Mobile Advertising with Hotmob, the first and largest mobile ad network in Hong Kong, where monetizes the mobile taffic of the top ranked publishers into revenue and meanwhile connects advertisers to target audience effectively.
+Visit http://www.hot-mob.com/ for more details.
 
-## Overview 
-  * [SDK Life-Cycle](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Overview#sdk-life-cycle)
-  * [Callback method](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Overview#delegate-method)
+## Compatibility
+Minimum Android SDK: API level 15
 
-## Integrating the Hotmob SDK  
-  * [Integrating Banner](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Integrating-Banner)
-  * [Integrating Popup](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Integrating-Popup)
-  * [Integrating Native Video Ad](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Integrating-Native-Video-Ads)
-
-## Integrating with Third Party Networks  
-  * [Integrating Banner and Popup Third Party Ad Networks](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Integrating-Third-Party-Ad-Network-for-Android)
-
-## FAQ
-  * [FAQ](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/FAQ)
+## Integration Guide
+* [Installation](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Installation-v5)
+* [Basic Usage](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Basic-Usage-v5)
+  * [Interstitial](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Basic-Usage-v5#interstitial)
+  * [Banner](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Basic-Usage-v5#banner)
+  * [Ad Event](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Basic-Usage-v5#ad-event-listener)
+* [Ad Reloading](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Ad-Reloading-v5)
+  * [Auto Reload](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Ad-Reloading-v5#auto-reload)
+* [Data Collection](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Data-Collection-v5)
+* [Location Collection](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Location-Collection-v5)
