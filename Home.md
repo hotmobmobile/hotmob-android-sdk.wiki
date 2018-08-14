@@ -8,9 +8,8 @@ The latest version of Hotmob Android SDK, includes a bunch of bug fixes, perform
 Hotmob SDK v5 is backward Compatible with SDK v4. Old implementation using **HotmobManager** and **HotmobHandler** is still usable.
 
 ### Compatibility
-Minimum Android SDK: API level 15
-
-Fully Tested Android SDK: API level 27
+* Minimum Android SDK: API level 15
+* Fully Tested Android SDK: API level 27
 
 ### Integration Guide
 * [Installation](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Installation-v5)
