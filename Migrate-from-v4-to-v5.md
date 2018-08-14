@@ -176,6 +176,6 @@ DataCollection.captureEvent(...);
 ```
 
 ## Post-action
-After replacing all old implementation, it is recommended to add desrtuction of Banner for better memory controlling.
+After replacing all old implementation, it is recommended to destroy Banner when the page holding it is finished for better memory controlling.
 If you have other difficulties of using the new interface or tackling reload issue, please contact us and we will provide you the solution.
 
