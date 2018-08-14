@@ -13,5 +13,6 @@ Minimum Android SDK: API level 15
   * [Ad Event](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Basic-Usage-v5#ad-event-listener)
 * [Ad Reloading](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Ad-Reloading-v5)
   * [Auto Reload](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Ad-Reloading-v5#auto-reload)
+  * [Special Cases](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Special-Cases-Handling-v5)
 * [Data Collection](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Data-Collection-v5)
 * [Location Collection](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Location-Collection-v5)
