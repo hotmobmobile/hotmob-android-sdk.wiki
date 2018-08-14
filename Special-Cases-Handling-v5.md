@@ -1,5 +1,9 @@
 There are some cases that cannot use normal reload implementation listed above. The solution for some known cases are discrubed below.
 
+* [ViewPager](#viewpager)
+* [Fragment Transaction using "Add"](#fragment-transaction-using-add)
+* [Page Transition for Deep Link](#page-transition-for-deep-link)
+
 ## ViewPager
 As Android ViewPager will preload Fragments, there is a different implementation for this situation.
 
