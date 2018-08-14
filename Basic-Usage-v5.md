@@ -47,7 +47,7 @@ interstitial.loadAd();
 Hotmob Interstitial will show automatically after successful ad request.
 The same Interstitial cannot be loaded again before it is closed by user.
 
-> If you want to use Hotmob SDK auto-reload function for resume Interstitial, please read section [**Auto Reload**](#auto-reload).
+> If you want to use Hotmob SDK auto-reload function for resume Interstitial, please read section [**Auto Reload**](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Ad-Reloading-v5#auto-reload).
 
 ## Banner
 ### Create a Banner
@@ -73,7 +73,7 @@ banner.loadAd();
 ```
 Hotmob Banner will show automatically after successful ad request.
 
-> If you want to use Hotmob SDK auto-reload function for Banner reload, please read section [**Auto Reload**](#auto-reload).
+> If you want to use Hotmob SDK auto-reload function for Banner reload, please read section [**Auto Reload**](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Ad-Reloading-v5#auto-reload).
 
 ### Hide a Banner
 The same Banner cannot be loaded again before it is hidden. Also, a Banner should hide
