@@ -2,7 +2,7 @@
 Mobile Advertising with Hotmob, the first and largest mobile ad network in Hong Kong, where monetizes the mobile taffic of the top ranked publishers into revenue and meanwhile connects advertisers to target audience effectively.
 Visit http://www.hot-mob.com/ for more details.
 
-## SDK v5
+## SDK v5 (Upcoming)
 The latest version of Hotmob Android SDK, includes a bunch of bug fixes, performance improvements and error handling.
 Hotmob SDK v5 is backward Compatible with SDK v4. Old implementation using **HotmobManager** and **HotmobHandler** is still usable.
 
