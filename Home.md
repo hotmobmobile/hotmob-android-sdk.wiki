@@ -17,6 +17,7 @@ Hotmob SDK v5 is backward Compatible with SDK v4. Old implementation using **Hot
   * [Interstitial](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Basic-Usage-v5#interstitial)
   * [Banner](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Basic-Usage-v5#banner)
   * [Ad Event](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Basic-Usage-v5#ad-event-listener)
+* [Ad Lifecycle](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Ad-Lifecycle-v5)
 * [Ad Reloading](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Ad-Reloading-v5)
   * [Auto Reload](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Ad-Reloading-v5#auto-reload)
   * [Special Cases](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Special-Cases-Handling-v5)
