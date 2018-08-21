@@ -74,7 +74,8 @@ ReloadManager.setCurrentPage(currentFragment);  // Fragment
 ReloadManager.setCurrentPage("Current Page");   // any String, recommended
 ```
 
-It is recommended to put `ReloadManager.setCurrentPage()` in `onResume()` of an Activity or Fragment, but NOT a must. `ReloadManager.setCurrentPage()` can be called at any place indicating page changing.
+It is recommended to put `ReloadManager.setCurrentPage()` in `onResume()` of an Activity or Fragment for simplicity, but NOT a must. `ReloadManager.setCurrentPage()` can be called at any place indicating page changing.
+
 ```java
 @Override
 public void onCreate(@Nullable Bundle savedInstanceState) {
@@ -92,6 +93,8 @@ public void onResume() {
     ReloadManager.setCurrentPage("PAGE"); // or ReloadManager.setCurrentPage(this);
 }
 ```
+> If there are multiple Fragments actively showing on screen, resuming app may trigger unexpected ordering of `onResume()` call of those Fragments and result in wrong Banner reloaded. In this case, `ReloadManager.setCurrentPage()` should not be put in `onResume()`.
+
 
 #### ListView / RecycleView
 There is no difference between implementing auto-reloading in ListView / RecycleView and normal view. Please take a look at the [suggested implementation TBC](TBC).
