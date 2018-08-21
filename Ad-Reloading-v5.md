@@ -111,3 +111,4 @@ You can destroy all Banners that is assigned to a page by calling this:
 ```java
 ReloadManager.pageOnDestroy("PAGE");  // or ReloadManager.pageOnDestroy(this);
 ```
+It is important to destroy unused Banner, especially if you are using String for page name, which may be reused and lead to unexpected Banner reloading.
