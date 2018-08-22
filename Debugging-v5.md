@@ -3,6 +3,10 @@
 Filter Logcat with `<NETWORK>` to trace all Hotmob SDK network request.
 Ad requests are shown as `<NETWORK> getAd() params: ...`. Check the number of ad request against the number of ads that is expected to show on that page.
 
+If there is extra ad request, check the ad code or the identifier parameters in the request to trace which Hotmob object is the source of the calling.
+
+If you are using auto-reload, check for the times of calling `ReloadManager.setCurrentView()` and the show of `<RELOAD> Page change: ...` in Logcat as Hotmob SDK performs auto-reload only when page change is detected.
+
 ## SDK Debug Log
 
 |Tag        |Description|
