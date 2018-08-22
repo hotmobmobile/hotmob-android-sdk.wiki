@@ -4,8 +4,8 @@ This article aims to provide step by step guides to upgrade from SDK v4 to v5 im
 
 ## Assumption
 1. The existing implementation is a normal SDK v4 integration using interface:
-1.1. HotmobManager
-1.2. HotmobHandler
+    1. HotmobManager
+    2. HotmobHandler
 2. The existing implementation provides correct reload behaviour. 
 
 If there is any issue regrading to ad reloading, it is recommended to follow the migration guide first. It is better to debug and modify the integration using the new interface with more flexibility.
