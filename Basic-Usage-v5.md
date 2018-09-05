@@ -112,111 +112,44 @@ It is recommended that the Banner should be created and call `loadAd()` outside 
 
 ## Ad Event Listener
 Both **Interstitial** and **Banner** has a bunch of events that can be listened to.
+
+|Event               |Description|
+|--------------------|-----------|
+|START_LOADING       |Ad starts loading.|
+|LOADED              |Ad is loaded and is ready to show.|
+|LOAD_FAILED         |Ad fails to load and will not show.|
+|LOAD_TIMEOUT        |Ad request has timeout and will not show.|
+|NO_AD               |Ad request returns no ad and will not show.|
+|SHOW                |Ad is showing on screen.|
+|HIDE                |Ad is hidden or closed by user.|
+|CLICK               |Ad is clicked by user.|
+|VIDEO_MUTE          |The video ad has turn the volumn off.|
+|VIDEO_UNMUTE        |The video ad has turn the volumn on.|
+|RESIZE              |Ad view has changed its size.|
+|FULL_SCREEN         |Ad is expanding to fullscreen mode.|
+|CLOSE_FULL_SCREEN   |Ad is closed from fullscreen mode.|
+|OPEN_IN_APP_BROWSER |Ad opens its landing page in Hotmob In App Browser.|
+|CLOSE_IN_APP_BROWSER|Hotmob In App Browser is closed.|
+|OPEN_VIDEO_PLAYER   |Ad opens its landing page in Hotmob Video Player.|
+|CLOSE_VIDEO_PLAYER  |Hotmob Video Player is closed.|
+
+You can listen to all ad events by the following code:
 ```java
 banner.setListener(new Banner.Listener() {
     @Override
-    public void onStartLoading() {
-        // Ad starts loading.
-    }
-
-    @Override
-    public void onLoad() {
-        // Ad is loaded and Banner is ready to show.
-    }
-
-    @Override
-    public void onLoadFail() {
-        // Ad fails to load. Banner will not show.
-    }
-
-    @Override
-    public void onLoadTimeout() {
-        // Ad request has timeout. Banner will not show.
-    }
-
-    @Override
-    public void onNoAd() {
-        // Ad request returns no ad. Banner will not show.
-    }
-
-    @Override
-    public void onShow() {
-        // Ad is showing on screen.
-    }
-
-    @Override
-    public void onHide() {
-        // Ad is hidden or closed by user.
+    public void onAdEvent(AdController.AdEvent event) {
+        // YOUR CODE HERE
     }
 });
-        
-// Click Listener
-banner.setClickListener(new AdController.ClickListener() {
-    @Override
-    public void onClick() {
-        // Ad is clicked by user.
-    }
-});
-        
-// Audio Listener
-banner.setAudioListener(new AdController.AudioListener() {
-    @Override
-    public void onVideoMute() {
-        // For native video ad or ad with HTML video content
-        // The video has turn the volumn off.
-    }
+```
 
+### Deep Link Event
+If your application supports deep link from Hotmob ads, you can listen to those deep link clicks by the following code:
+```java
+banner.setDeepLinkListener(new AdController.DeepLinkListener() {
     @Override
-    public void onVideoUnmute() {
-        // For native video ad or ad with HTML video content
-        // The video has turn the volumn on.
-    }
-});
-
-// Size Listener
-banner.setSizeListener(new AdController.SizeListener() {
-    @Override
-    public void onResize() {
-        // Ad view has changed its size.
-    }
-
-    @Override
-    public void onFullScreen() {
-        // Ad is expanding to fullscreen mode.
-    }
-
-    @Override
-    public void onCloseFromFullScreen() {
-        // Ad is closed from fullscreen mode.
-    }
-});
-
-// Action Listener
-banner.setActionListener(new AdController.ActionListener() {
-    @Override
-    public void onDeepLink(String url) {
-        // Triggered when the landing page of the ad is a deep link page of the app.
-        // url is the deep link address.
-    }
-
-    @Override
-    public void onOpenInAppBrowser() {
-        // Ad opens its landing page in Hotmob In App Browser.
-    }
-
-    @Override
-    public void onCloseInAppBrowser() {
-        // Hotmob In App Browser is closed.
-    }
-
-    @Override
-    public void onOpenVideoPlayer() {
-        // Ad opens its landing page in Hotmob Video Player.
-    }
-
-    @Override
-    public void onCloseVideoPlayer() {
-        // Hotmob Video Player is closed.
+    public void onDeepLink(String deepLinkAddress) {
+        // YOUR CODE HERE
     }
 });
 ```
