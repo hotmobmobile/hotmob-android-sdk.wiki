@@ -58,7 +58,7 @@ protected void onStop() {
 If there is some situation that does not need to show Interstitial when resume app. Just pick one of the following options:
 ```java
 // for one resume action only
-ReloadManager.disableResumeInterstitialOnceOnly();
+ReloadManager.disableResumeInterstitialOnce();
 
 // for a period of time
 ReloadManager.disableResumeInterstitial();
