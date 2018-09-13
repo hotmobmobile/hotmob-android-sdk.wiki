@@ -97,7 +97,7 @@ public void onResume() {
 
 
 #### ListView / RecycleView
-There is no difference between implementing auto-reloading in ListView / RecycleView and normal view. Please take a look at the [suggested implementation TBC](TBC).
+There is no difference between implementing auto-reloading in ListView / RecycleView and normal view. Please take a look at the [suggested implementation](https://github.com/hotmobmobile/hotmob-android-sdk/tree/5.0.0-beta/AndroidStudio/HotmobAndroidSDKExample/HotmobAndroidSDKExample/src/main/java/com/hotmob/android/example/autoreload/recycleview).
 
 #### Disable Auto Reload
 You can disable SDK auto reload anytime by calling this:
