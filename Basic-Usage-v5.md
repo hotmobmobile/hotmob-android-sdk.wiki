@@ -89,11 +89,11 @@ banner.destroy();
 ```
 
 ### Banner in Scrollable View
-A Hotmob Video Banner is required to be able to pause automatically when it is scrolled out of view. If your Banner space accepts video ad, you should call `.setAutoPauseMode()` in Banner.Builder
+A Hotmob Video Banner is required to be able to pause automatically when it is scrolled out of view. If your Banner space accepts video ad, you should call `.shouldAutoPause()` in Banner.Builder
 ```java
 videoBanner = new Banner.Builder(getContext())
                 .setIdentifier("ScrollViewVideo")
-                .setAutoPauseMode(VideoView.getDefaultAutoPauseMode())
+                .shouldAutoPause()
                 .build();
 ```
 
