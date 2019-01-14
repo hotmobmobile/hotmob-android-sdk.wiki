@@ -11,6 +11,7 @@
 * [Data Collection](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Data-Collection-v5)
 * [Location Collection](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Location-Collection-v5)
 * [Migrate from v4 to v5](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Migrate-from-v4-to-v5)
+* [Migrate from v5.0.0-beta](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Migrate-from-v5.0.0-beta)
 * [Debugging](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Debugging-v5)
 
 #### Hotmob Android SDK v4
