@@ -113,3 +113,13 @@ banner.setDeepLinkListener(new HotmobAdDeepLinkListener() {
     }
 });
 ```
+
+The following Ad Events are removed:
+```java
+LOAD_FAILED
+LOAD_TIMEOUT
+OPEN_IN_APP_BROWSER
+CLOSE_IN_APP_BROWSER
+OPEN_VIDEO_PLAYER	
+CLOSE_VIDEO_PLAYER
+```
