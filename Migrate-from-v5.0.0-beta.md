@@ -1,18 +1,18 @@
 It is highly recommended to integrate SDK with the new integration guide to fully benefit from the new SDK API design. The followings are the simplest way to upgrade to the latest SDK v5 from v5.0.0-beta with fewest code change.
 
-##Initiate Hotmob SDK
+## Initiate Hotmob SDK
 Put this line in your application in order to start Hotmob SDK:
 ```java
 HotmobSDKApplication().onCreate(this)
 ```
 
-##Hotmob SDK Settings
+## Hotmob SDK Settings
 Remove the following line:
 ```java
 SettingsManager.refreshSettings(this);
 ```
 
-###Debug Mode
+### Debug Mode
 Change this line:
 ```java
 SettingsManager.setDebug(true);
@@ -22,9 +22,9 @@ To:
 HotmobSettingsManager.setDebug(true);
 ```
 
-##Interstitial
+## Interstitial
 
-###Create an Interstitial
+### Create an Interstitial
 Change these lines:
 ```java
 Interstitial interstitial = new Interstitial.Builder(this)
@@ -37,7 +37,7 @@ To:
 HotmobInterstitial interstitial = new HotmobInterstitial("IDENTIFIER", "ADCODE");
 ```
 
-###Load an Interstitial
+### Load an Interstitial
 Change this line:
 ```java
 interstitial.loadAd();
@@ -70,19 +70,19 @@ banner.setLayoutParams(new FrameLayout.LayoutParams(
 banner.bindToView(bannerContainer);
 ```
 
-###Load a Banner
+### Load a Banner
 No change.
 
-###Hide a Banner
+### Hide a Banner
 No change.
 
-###Destroy a Banner
+### Destroy a Banner
 No change.
 
-###Banner in Scrollable View
+### Banner in Scrollable View
 Banners do not need to call `shouldAutoPause()` and `setScrollableHolder(view)` now.
 
-##Ad Event Listener
+## Ad Event Listener
 Change these lines:
 ```java
 banner.setListener(new Banner.Listener() {
