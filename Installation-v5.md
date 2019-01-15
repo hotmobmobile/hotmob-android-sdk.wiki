@@ -21,5 +21,12 @@ dependencies {
 }
 ```
 
+## Initiate Hotmob SDK
+Put this line in your application in order to start Hotmob SDK:
+```java
+HotmobSDKApplication().onCreate(this)
+HotmobSettingsManager.setDebug(true);    // Optional for debug
+```
+
 ## Eclipse
 Eclipse implementation of Hotmob SDK is no longer supported. HotmobSDK.jar will be provided per request for Eclipse project integration.
