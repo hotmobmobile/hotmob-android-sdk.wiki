@@ -24,8 +24,22 @@ dependencies {
 ### Initiate Hotmob SDK
 Put this line in your application in order to start Hotmob SDK:
 ```java
-HotmobSDKApplication().onCreate(this)
-HotmobSettingsManager.setDebug(true);    // Optional for debug
+// Kotlin
+class MyApplication : Application() {
+    override fun onCreate() {
+        super.onCreate()
+        HotmobSDKApplication().onCreate(this)
+        HotmobSettingsManager.debug = true
+    }
+}
+
+// Java
+class MyApplication extends Application {
+    public void onCreate() {
+        new HotmobSDKApplication().onCreate(this)
+        HotmobSettingsManager.setDebug(true);    // Optional for debug
+    }
+}
 ```
 
 ## Eclipse
