@@ -32,7 +32,7 @@ In Activity:
 //HotmobManager.getPopup(this, listener, "launch_popup", "ad_code", true);
 
 // Can be put in Application too
-HotmobInterstitial interstitial = new HotmobInterstitial("LaunchInterstitial", "ad_code");
+HotmobInterstitial interstitial = new HotmobInterstitial("launch_popup", "ad_code");
 interstitial.setListener(new HotmobAdListener() {
     @Override
     public void onAdEvent(@NotNull HotmobAdEvent adEvent) {
