@@ -1,6 +1,4 @@
-Although Hotmob Android SDK v5 is backward compatible with v4, it is recommended to upgrade to integrate the brand new v5 interface. Hotmob Android SDK v5 includes a bunch of bug fixes, performance enhancements and more flexible interface for customisation on every individual application.
-
-This article aims to provide step by step guides to upgrade from SDK v4 to v5 implementation.
+It is highly recommended to integrate SDK with the new integration guide to fully benefit from the new SDK API design. The followings are the simplest way to upgrade to the latest SDK v5 from v4 with fewest code change.
 
 ## Assumption
 1. The existing implementation is a normal SDK v4 integration using interface:
@@ -8,171 +6,130 @@ This article aims to provide step by step guides to upgrade from SDK v4 to v5 im
     2. HotmobHandler
 2. The existing implementation provides correct reload behaviour. 
 
-If there is any issue regrading to ad reloading, it is recommended to follow the migration guide first. It is better to debug and modify the integration using the new interface with more flexibility.
+If there is any issue regarding to ad reloading, it is recommended to integrate SDK with the new integration guide.
 
 ## Steps of Migration
 
 ### SDK Initialization
-Old implementation:
+Put this line in your application in order to start Hotmob SDK:
 ```java
-HotmobManager.start(this);
-HotmobManager.setDebug(true);
+HotmobSDKApplication().onCreate(this)
+HotmobSettingsManager.setDebug(true);    // Optional for debug
 ```
-Replacement:
+
+In Activity:
 ```java
-SettingsManager.refreshSettings(this);
-SettingsManager.setDebug(true);
+// Remove the following
+//HotmobManager.start(this);
+//HotmobManager.setDebug(true);
 ```
 
 ### Resume Interstitial
-Old implementation:
 ```java
-HotmobManagerListener listener = new HotmobManagerListener() {
-    ...
-};
-HotmobManager.getPopup(this, listener, "launch_popup", "ad_code", true);
-```
-Replacement:
-```java
-Interstitial interstitial = new Interstitial.Builder(this)
-        .setIdentifier("LaunchInterstitial")
-        .build();
-interstitial.setAdCode("ad_code");
-interstitial.setListener(new AdController.Listener() {
-    ...
-});
-// or other types of listener if necessary
+//HotmobManagerListener listener = new HotmobManagerListener() {
+//    ...
+//};
+//HotmobManager.getPopup(this, listener, "launch_popup", "ad_code", true);
 
-ReloadManager.setResumeInterstitial(interstitial);
+// Can be put in Application too
+HotmobInterstitial interstitial = new HotmobInterstitial("LaunchInterstitial", "ad_code");
+interstitial.setListener(new HotmobAdListener() {
+    @Override
+    public void onAdEvent(@NotNull HotmobAdEvent adEvent) {
+        ...
+    }
+});
+
+HotmobReloadManager.getInstance().setResumeInterstitial(this, interstitial)
 ```
 
 ### Banners
-Old implementation:
 ```java
-HotmobManagerListener listener = new HotmobManagerListener() {
-        @Override
-        public void didLoadBanner(View bannerView) {
-            bannerLayout.addView(bannerView);
-        }
-        ...
-};
-bannerView = HotmobManager.getBanner(this, listener, HotmobManager.getScreenWidth(activity), 
-        "banner", "ad_code, false);
-```
-Replacement:
-```java
-Banner banner = new Banner.Builder(this)
-        .setIdentifier("banner")
-        .build();
+//HotmobManagerListener listener = new HotmobManagerListener() {
+//        @Override
+//        public void didLoadBanner(View bannerView) {
+//            bannerLayout.addView(bannerView);
+//        }
+//        ...
+//};
+//bannerView = HotmobManager.getBanner(this, listener, HotmobManager.getScreenWidth(activity), 
+//        "banner", "ad_code", false);
+
+HotmobBanner banner = new HotmobBanner(getContext());
+banner.setIdentifier("banner");
 banner.setAdCode("ad_code");
-banner.setListener(new AdController.Listener() {
-    ...
-});
-// or other types of listener if necessary
-
-ReloadManager.setAutoReload(banner, this);
-// ReloadManager.setAutoReload(banner, "page_name"); // or change "this" to name of page in String
-
+banner.setLayoutParams(new FrameLayout.LayoutParams(
+        ViewGroup.LayoutParams.MATCH_PARENT,    // set width here
+        ViewGroup.LayoutParams.WRAP_CONTENT
+));
 banner.bindToView(bannerLayout);
+
+HotmobReloadManager.getInstance().setAutoReload(banner, "PAGE");
 ```
 
 ### Activity Lifecycle
-Old implementation:
 ```java
-@Override
-public void onBackPressed() {
-    if (HotmobManager.isHotmobBannerOverlappedOnWindow(this) || HotmobHandler.getInstance(this).hotmobBackButtonPressed()) {
-        HotmobHandler.getInstance(this).onBackPressed();
-    } else {
-        super.onBackPressed();
-    }
-}
+// Remove all of the following
+//@Override
+//public void onBackPressed() {
+//    if (HotmobManager.isHotmobBannerOverlappedOnWindow(this) || //HotmobHandler.getInstance(this).hotmobBackButtonPressed()) {
+//        HotmobHandler.getInstance(this).onBackPressed();
+//    } else {
+//        super.onBackPressed();
+//    }
+//}
 
-@Override
-protected void onStart() {
-    super.onStart();
-    HotmobHandler.getInstance(this).onStart();
-}
+//@Override
+//protected void onStart() {
+//    super.onStart();
+//    HotmobHandler.getInstance(this).onStart();
+//}
 
-@Override
-protected void onStop() {
-    super.onStop();
-    HotmobHandler.getInstance(this).onStop();
-}
+//@Override
+//protected void onStop() {
+//    super.onStop();
+//    HotmobHandler.getInstance(this).onStop();
+//}
 
-@Override
-protected void onResume() {
-    super.onResume();
-    HotmobHandler.getInstance(this).onResume();
-}
+//@Override
+//protected void onResume() {
+//    super.onResume();
+//    HotmobHandler.getInstance(this).onResume();
+//}
 
-@Override
-protected void onPause() {
-    super.onPause();
-    HotmobHandler.getInstance(this).onPause();
-}
-```
-Replacement:
-```java
-@Override
-protected void onStart() {
-    super.onStart();
-    ReloadManager.activityOnStart(this);
-}
-
-@Override
-protected void onStop() {
-    super.onStop();
-    ReloadManager.activityOnStop();
-}
+//@Override
+//protected void onPause() {
+//    super.onPause();
+//    HotmobHandler.getInstance(this).onPause();
+//}
 ```
 
 ### Set Current Activity/Fragment
-Old implementation:
 ```java
-HotmobManager.setCurrentActivity(this);
-HotmobManager.setCurrentFragment(this);
-```
-Replacement:
-```java
-ReloadManager.setCurrentPage(this); // for both Activity and Fragment
-// ReloadManager.setCurrentPage("page_name");   // or change "this" to name of page in String
+//HotmobManager.setCurrentActivity(this);
+//HotmobManager.setCurrentFragment(this);
+
+HotmobReloadManager.getInstance().setCurrentPage(this); // for both Activity and Fragment
+HotmobReloadManager.getInstance().setCurrentPage("PAGE");   // or change "this" to name of page in String
 ```
 
 ### Video Auto-pause
-Old implementation:
 ```java
-HotmobManager.updateBannerPosition();
-```
-Replacement:
-```java
-// No need to place on scroll listener anymore
-// use the follow Banner creation
-banner = new Banner.Builder(getContext())
-        .setIdentifier("banner")
-        .setAutoPauseMode(VideoView.getDefaultAutoPauseMode())
-        .build();
+// Remove this line
+//HotmobManager.updateBannerPosition();
 ```
 
 ### Manual Banner Reload
-Old implementation:
 ```java
-HotmobManager.refreshBanner(bannerView);
-```
-Replacement:
-```java
+//HotmobManager.refreshBanner(bannerView);
 banner.hide();
 banner.loadAd();
 ```
 
 ### Data Collection
-Old implementation:
 ```java
-HMDataCollection.captureEvent(...);
-```
-Replacement:
-```java
-DataCollection.captureEvent(...);
+//HMDataCollection.captureEvent(...);
+HotmobDataCollection.captureEvent(...);
 ```
 
 ## Post-action
