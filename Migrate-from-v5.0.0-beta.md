@@ -7,59 +7,34 @@ HotmobSDKApplication().onCreate(this)
 ```
 
 ## Hotmob SDK Settings
-Remove the following line:
 ```java
-SettingsManager.refreshSettings(this);
-```
-
-### Debug Mode
-Change this line:
-```java
-SettingsManager.setDebug(true);
-```
-To:
-```java
+// Change
+//SettingsManager.setDebug(true);
 HotmobSettingsManager.setDebug(true);
+
+// Remove the following
+//SettingsManager.refreshSettings(this);
 ```
 
 ## Interstitial
-
-### Create an Interstitial
-Change these lines:
 ```java
-Interstitial interstitial = new Interstitial.Builder(this)
-                .setIdentifier("IDENTIFIER")
-                .build();
-interstitial.setAdCode("ADCODE");
-```
-To:
-```java
+// Change
+//Interstitial interstitial = new Interstitial.Builder(this)
+//                .setIdentifier("IDENTIFIER")
+//                .build();
+//interstitial.setAdCode("ADCODE");
+//interstitial.loadAd();
 HotmobInterstitial interstitial = new HotmobInterstitial("IDENTIFIER", "ADCODE");
-```
-
-### Load an Interstitial
-Change this line:
-```java
-interstitial.loadAd();
-```
-To:
-```java
 interstitial.loadAd(context);
 ```
 
 ## Banner
-
-### Create Banner
-Change these lines:
 ```java
-Banner banner = new Banner.Builder(getContext())
-                .setIdentifier("IDENTIFIER")
-                .build();
-banner.setAdCode("ADCODE");
-banner.bindToView(bannerContainer);
-```
-To:
-```java
+//Banner banner = new Banner.Builder(getContext())
+//                .setIdentifier("IDENTIFIER")
+//                .build();
+//banner.setAdCode("ADCODE");
+//banner.bindToView(bannerContainer);
 HotmobBanner banner = new HotmobBanner(getContext());
 banner.setIdentifier("IDENTIFIER");
 banner.setAdCode("ADCODE");
@@ -70,42 +45,30 @@ banner.setLayoutParams(new FrameLayout.LayoutParams(
 banner.bindToView(bannerContainer);
 ```
 
-### Load a Banner
-No change.
-
-### Hide a Banner
-No change.
-
-### Destroy a Banner
-No change.
-
 ### Banner in Scrollable View
 Banners do not need to call `shouldAutoPause()` and `setScrollableHolder(view)` now.
 
 ## Ad Event Listener
-Change these lines:
 ```java
-banner.setListener(new Banner.Listener() {
-    @Override
-    public void onAdEvent(AdController.AdEvent event) {
-        // YOUR CODE HERE
-    }
-});
-banner.setDeepLinkListener(new AdController.DeepLinkListener() {
-    @Override
-    public void onDeepLink(String deepLinkAddress) {
-        // YOUR CODE HERE
-    }
-});
-```
-To:
-```java
+//banner.setListener(new Banner.Listener() {
+//    @Override
+//    public void onAdEvent(AdController.AdEvent event) {
+//        // YOUR CODE HERE
+//    }
+//});
 banner.setListener(new HotmobAdListener() {
     @Override
     public void onAdEvent(@NotNull HotmobAdEvent adEvent) {
         // YOUR CODE HERE
     }
 });
+
+//banner.setDeepLinkListener(new AdController.DeepLinkListener() {
+//    @Override
+//    public void onDeepLink(String deepLinkAddress) {
+//        // YOUR CODE HERE
+//    }
+//});
 banner.setDeepLinkListener(new HotmobAdDeepLinkListener() {
     @Override
     public void onDeepLink(@NotNull String deepLink) {
@@ -122,4 +85,41 @@ OPEN_IN_APP_BROWSER
 CLOSE_IN_APP_BROWSER
 OPEN_VIDEO_PLAYER	
 CLOSE_VIDEO_PLAYER
+```
+
+## Auto Reload
+
+### Resume Interstitial
+Change these lines:
+```java
+//ReloadManager.setResumeInterstitial(interstitial);
+HotmobReloadManager.getInstance().setResumeInterstitial(context, interstitial);
+
+//ReloadManager.disableResumeInterstitialOnce();
+HotmobReloadManager.getInstance().disableResumeInterstitialOnce();
+//ReloadManager.disableResumeInterstitial();
+HotmobReloadManager.getInstance().disableResumeInterstitial();
+//ReloadManager.enableResumeInterstitial();
+HotmobReloadManager.getInstance().enableResumeInterstitial();
+
+// Remove the following
+//ReloadManager.activityOnStart(this);
+//ReloadManager.activityOnStop();
+```
+
+### Banner Auto Reload
+```java
+//ReloadManager.setAutoReload(banner, "PAGE");
+HotmobReloadManager.getInstance().setAutoReload(banner, "PAGE");
+
+//ReloadManager.setCurrentPage("PAGE");
+HotmobReloadManager.getInstance().setCurrentPage("PAGE");
+
+//ReloadManager.pageOnDestroy("PAGE"); 
+HotmobReloadManager.getInstance().destroyPage("PAGE");
+
+//ReloadManager.disableAutoReload();
+HotmobReloadManager.getInstance().setAutoReloadEnabled(false);
+//ReloadManager.enableAutoReload();
+HotmobReloadManager.getInstance().setAutoReloadEnabled(true);
 ```
