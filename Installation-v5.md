@@ -21,7 +21,7 @@ dependencies {
 }
 ```
 
-## Initiate Hotmob SDK
+### Initiate Hotmob SDK
 Put this line in your application in order to start Hotmob SDK:
 ```java
 HotmobSDKApplication().onCreate(this)
