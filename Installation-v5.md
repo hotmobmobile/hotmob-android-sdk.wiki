@@ -29,7 +29,7 @@ class MyApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         HotmobSDKApplication().onCreate(this)
-        HotmobSettingsManager.debug = true
+        HotmobSettingsManager.debug = true       // Optional for debug
     }
 }
 
