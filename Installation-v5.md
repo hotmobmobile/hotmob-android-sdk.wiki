@@ -21,6 +21,14 @@ dependencies {
 }
 ```
 
+### Required Permission
+Hotmob SDK requires the following permissions:
+```xml
+<uses-permission android:name="android.permission.INTERNET" />
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+<uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+```
+
 ### Initiate Hotmob SDK
 Put this line in your application in order to start Hotmob SDK:
 ```java
