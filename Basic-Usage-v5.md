@@ -1,48 +1,24 @@
-## Required Permission
-Hotmob SDK requires the following permissions:
-```xml
-<uses-permission android:name="android.permission.INTERNET" />
-<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-<uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
-```
-
-## Hotmob SDK Settings
-You need to refresh Hotmob SDK settings every time when you app launches. It is recommended to do it in onCreate() of your launch Activity.
-```java
-public class MainActivity extends AppCompatActivity {
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        
-        // refresh Hotmob SDK settings when launch app
-        SettingsManager.refreshSettings(this);
-    }
-}
-```
-Hotmob SDK settings is important as it can facilitate Hotmob developers to trace error or logic flow so that you can get more support from Hotmob when you encounter problems when using the SDK.
-
-### Debug Mode
-Hotmob SDK debugging is set to false by default. If you need to trace Hotmob SDK debug logging you need to call this.
-```java
-SettingsManager.setDebug(true);
-```
-
 ## Interstitial
 ### Create an Interstitial
-To create an Interstitial intance for Interstitial control:
+To create an Interstitial instance for Interstitial control:
 ```java
-Interstitial interstitial = new Interstitial.Builder(this)
-                .setIdentifier("IDENTIFIER")
-                .build();
-interstitial.setAdCode("ADCODE");
+// Kotlin
+val interstitial = HotmobInterstitial("IDENTIFIER", "ADCODE")
+
+// Java
+HotmobInterstitial interstitial = new HotmobInterstitial("IDENTIFIER", "ADCODE");
 ```
 It is required to set a unique identifier for all Interstitial for better control of each instance.
-You can call `setAdCode()` to change the ad code of the interstitial anytime before calling an ad request.
+You can change the ad code of the interstitial anytime before calling an ad request.
 
 ### Load an Interstitial
-Call `loadAd()` to load an Interstitial:
+Call `loadAd(context)` to load an Interstitial:
 ```java
-interstitial.loadAd();
+// Kotlin
+interstitial.loadAd(context);
+
+// Java
+interstitial.loadAd(context);
 ```
 Hotmob Interstitial will show automatically after successful ad request.
 The same Interstitial cannot be loaded again before it is closed by user.
@@ -51,24 +27,48 @@ The same Interstitial cannot be loaded again before it is closed by user.
 
 ## Banner
 ### Create a Banner
-To create an Banner intance for Banner control:
+Add `HotmobBanner` in your view:
+```xml
+<com.hotmob.sdk.ad.HotmobBanner
+        android:id="@+id/IDENTIFIER"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:adcode="AC_CODE"/>
+```
+Or create an Banner instance by code:
 ```java
-Banner banner = new Banner.Builder(getContext())
-                .setIdentifier("IDENTIFIER")
-                .build();
+// Kotlin
+val banner = HotmobBanner(context)
+banner.identifier = "IDENTIFIER"
+banner.adCode = "ADCODE"
+banner.layoutParams = ViewGroup.LayoutParams(
+    ViewGroup.LayoutParams.MATCH_PARENT,    // set width here
+    ViewGroup.LayoutParams.WRAP_CONTENT
+)
+// Add the Banner view to the Layout holding it
+banner.bindToView(bannerContainer)
+
+// Java
+HotmobBanner banner = new HotmobBanner(getContext());
+banner.setIdentifier("IDENTIFIER");
 banner.setAdCode("ADCODE");
+banner.setLayoutParams(new FrameLayout.LayoutParams(
+        ViewGroup.LayoutParams.MATCH_PARENT,    // set width here
+        ViewGroup.LayoutParams.WRAP_CONTENT
+));
 // Add the Banner view to the Layout holding it
 banner.bindToView(bannerContainer);
 ```
 It is required to set a unique identifier for all Banner for better control of each instance.
-You can call `setAdCode()` to change the ad code of the Banner anytime before calling an ad request.
-
-#### Banner Width
-By default a Banner is equals to the device's screen width. If you need to specify a value for Banner width, call `setWidth()` in Banner.Builder.
+You can change the ad code of the Banner anytime before calling an ad request.
 
 ### Load a Banner
 Call `loadAd()` to load a Banner:
 ```java
+// Kotlin
+banner.loadAd();
+
+// Java
 banner.loadAd();
 ```
 Hotmob Banner will show automatically after successful ad request.
