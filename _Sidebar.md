@@ -15,6 +15,7 @@
 * [Migrate from v4 to v5](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Migrate-from-v4-to-v5)
 * [Migrate from v5.0.0-beta](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Migrate-from-v5.0.0-beta)
 * [Debugging](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Debugging-v5)
+* [FAQ](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/FAQ-v5)
 
 #### Hotmob Android SDK v4
 * [Getting Started](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Getting-Started)
