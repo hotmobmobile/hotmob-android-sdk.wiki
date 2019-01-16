@@ -52,7 +52,7 @@ banner.bindToView(bannerContainer)
 HotmobBanner banner = new HotmobBanner(getContext());
 banner.setIdentifier("IDENTIFIER");
 banner.setAdCode("ADCODE");
-banner.setLayoutParams(new FrameLayout.LayoutParams(
+banner.setLayoutParams(new ViewGroup.LayoutParams(
         ViewGroup.LayoutParams.MATCH_PARENT,    // set width here
         ViewGroup.LayoutParams.WRAP_CONTENT
 ));
@@ -76,68 +76,62 @@ Hotmob Banner will show automatically after successful ad request.
 > If you want to use Hotmob SDK auto-reload function for Banner reload, please read section [**Auto Reload**](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Ad-Reloading-v5#auto-reload).
 
 ### Hide a Banner
-The same Banner cannot be loaded again before it is hidden. Also, a Banner should hide
 Call `hide()` to hide a Banner:
 ```java
+// Kotlin
+banner.hide();
+
+// Java
 banner.hide();
 ```
+A Banner needs to be hidden before loading another ad.
 
 ### Destroy a Banner
-A Banner should be destroyed together with the view holding it. Call `destory()` to destroy a Banner:
+A Banner should be destroyed together with the view holding it. Call `destroy()` to destroy a Banner:
 ```java
+// Kotlin
+banner.destroy();
+
+// Java
 banner.destroy();
 ```
 
-### Banner in Scrollable View
-A Hotmob Video Banner is required to be able to pause automatically when it is scrolled out of view. If your Banner space accepts video ad, you should call `.shouldAutoPause()` in Banner.Builder
-```java
-videoBanner = new Banner.Builder(getContext())
-                .setIdentifier("ScrollViewVideo")
-                .shouldAutoPause()
-                .build();
-```
-
-You can set the scrollable view holding the Banner to increase the accuracy of auto-pause feature calculation. This function can be called anytime after Banner creation.
-```java
-videoBanner.setScrollableHolder(recyclerView);
-```
-
-Otherwise, Hotmob SDK can only calculate Banner position relative to Android's content view.
-
-#### ListView / RecycleView
+#### ListView / RecyclerView
 It is recommended that the Banner should be created and call `loadAd()` outside the list adapter as a Banner should only be called once for the whole list life no matter how the views are being recycled. The adapter should only controls the binding of the AdView so that the Banner will not be refreshed when the list child is recycled.
 ##### Examples:
 * [ListView](https://github.com/hotmobmobile/hotmob-android-sdk/tree/5.0.0-beta/AndroidStudio/HotmobAndroidSDKExample/HotmobAndroidSDKExample/src/main/java/com/hotmob/android/example/scrollableview/listview)
 * [RecycleView](https://github.com/hotmobmobile/hotmob-android-sdk/tree/5.0.0-beta/AndroidStudio/HotmobAndroidSDKExample/HotmobAndroidSDKExample/src/main/java/com/hotmob/android/example/scrollableview/recycleview)
 
 ## Ad Event Listener
-Both **Interstitial** and **Banner** has a bunch of events that can be listened to.
+Both **Interstitial** and **Banner** have a bunch of events that can be listened to.
 
 |Event               |Description|
 |--------------------|-----------|
 |START_LOADING       |Ad starts loading.|
 |LOADED              |Ad is loaded and is ready to show.|
-|LOAD_FAILED         |Ad fails to load and will not show.|
-|LOAD_TIMEOUT        |Ad request has timeout and will not show.|
-|NO_AD               |Ad request returns no ad and will not show.|
+|NO_AD               |Ad request returns no ad or error has occurred and the ad will not show.|
 |SHOW                |Ad is showing on screen.|
 |HIDE                |Ad is hidden or closed by user.|
 |CLICK               |Ad is clicked by user.|
-|VIDEO_MUTE          |The video ad has turn the volumn off.|
-|VIDEO_UNMUTE        |The video ad has turn the volumn on.|
+|VIDEO_MUTE          |The video ad has turn the volume off.|
+|VIDEO_UNMUTE        |The video ad has turn the volume on.|
 |RESIZE              |Ad view has changed its size.|
 |FULL_SCREEN         |Ad is expanding to fullscreen mode.|
 |CLOSE_FULL_SCREEN   |Ad is closed from fullscreen mode.|
-|OPEN_IN_APP_BROWSER |Ad opens its landing page in Hotmob In App Browser.|
-|CLOSE_IN_APP_BROWSER|Hotmob In App Browser is closed.|
-|OPEN_VIDEO_PLAYER   |Ad opens its landing page in Hotmob Video Player.|
-|CLOSE_VIDEO_PLAYER  |Hotmob Video Player is closed.|
 
 You can listen to all ad events by the following code:
 ```java
-banner.setListener(new Banner.Listener() {
+// Kotlin
+interstitial.listener = object : HotmobAdListener {
+    override fun onAdEvent(adEvent: HotmobAdEvent) {
+        // YOUR CODE HERE
+    }
+}
+
+// Java
+banner.setListener(new HotmobAdListener() {
     @Override
-    public void onAdEvent(AdController.AdEvent event) {
+    public void onAdEvent(@NotNull HotmobAdEvent adEvent) {
         // YOUR CODE HERE
     }
 });
@@ -146,9 +140,17 @@ banner.setListener(new Banner.Listener() {
 ### Deep Link Event
 If your application supports deep link from Hotmob ads, you can listen to those deep link clicks by the following code:
 ```java
-banner.setDeepLinkListener(new AdController.DeepLinkListener() {
+// Kotlin
+interstitial.deepLinkListener = object : HotmobAdDeepLinkListener {
+    override fun onDeepLink(deepLink: String) {
+        // YOUR CODE HERE
+    }
+}
+
+// Java
+banner.setDeepLinkListener(new HotmobAdDeepLinkListener() {
     @Override
-    public void onDeepLink(String deepLinkAddress) {
+    public void onDeepLink(@NotNull String deepLink) {
         // YOUR CODE HERE
     }
 });
