@@ -13,7 +13,7 @@ As Fragments will be preloaded, parent view holding the ViewPager is the only vi
 Kotlin
 ```kotlin
 viewPager.addOnPageChangeListener(object : ViewPager.OnPageChangeListener {
-    override fun onPageSelected(p0: Int) {
+    override fun onPageSelected(position: Int) {
         fragments[position].loadBanner()    // implement this function in child view to load its Banner 
     }
 });
