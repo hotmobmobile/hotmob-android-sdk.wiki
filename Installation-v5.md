@@ -31,8 +31,9 @@ Hotmob SDK requires the following permissions:
 
 ### Initiate Hotmob SDK
 Put this line in your application in order to start Hotmob SDK:
-```java
-// Kotlin
+
+Kotlin
+```kotlin
 class MyApplication : Application() {
     override fun onCreate() {
         super.onCreate()
@@ -40,8 +41,9 @@ class MyApplication : Application() {
         HotmobSettingsManager.debug = true       // Optional for debug
     }
 }
-
-// Java
+```
+Java
+```java
 class MyApplication extends Application {
     public void onCreate() {
         new HotmobSDKApplication().onCreate(this)
