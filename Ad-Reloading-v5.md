@@ -7,6 +7,7 @@ If the app has a resume Interstitial, it is required to call `loadAd(context)` o
 
 ### Banner Reload
 All Banners need to show when the page containing it is showing and need to hide when user is leaving that page. It is recommended to call `loadAd()` and `hide()` as follow:
+
 Kotlin
 ```kotlin
 override fun onResume() {
@@ -38,6 +39,7 @@ Hotmob SDK **HotmobReloadManager** is designed for helping application developer
 
 ### Resume Interstitial
 A Resume Interstitial is required to show on every application launch and resume from background. Besides calling the Interstitial on your own, you can pass the Interstitial to **HotmobReloadManager** in Application.
+
 Kotlin
 ```kotlin
 class MyApplication : Application() {
@@ -64,6 +66,7 @@ class MyApplication extends Application {
 ```
 
 If there is some situation that does not need to show Interstitial when resume app. Just pick one of the following options:
+
 Kotlin
 ```kotlin
 // for one resume action only
@@ -86,6 +89,7 @@ HotmobReloadManager.getInstance().enableResumeInterstitial();   // remember to e
 ### Banner Auto Reload
 It is very easy to set up Banner auto reload environment now. It is only required to match a Banner with a "Page" and update SDK the current "Page".
 It is free to define a "Page" in any form: Activity, Fragment, String or any Object.
+
 Kotlin
 ```kotlin
 HotmobReloadManager.instance.setCurrentPage(currentActivity)  // Activity
@@ -100,6 +104,7 @@ HotmobReloadManager.getInstance().setCurrentPage("Current Page");   // any Strin
 ```
 
 It is recommended to put `setCurrentPage()` in `onResume()` of an Activity or Fragment for simplicity, but NOT a must. `setCurrentPage()` can be called at any place indicating page changing.
+
 Kotlin
 ```kotlin
 override fun onCreate(savedInstanceState: Bundle) {
@@ -142,6 +147,7 @@ It is recommended to create a Banner and set it to auto reload before putting th
 
 #### Disable Auto Reload
 You can disable SDK auto reload anytime by calling this:
+
 Kotlin
 ```kotlin
 HotmobReloadManager.instance.autoReloadEnabled = false
@@ -155,6 +161,7 @@ HotmobReloadManager.getInstance().setAutoReloadEnabled(true);   // remember to c
 
 ### Destroy Banner in a Page
 You can destroy all Banners that is assigned to a page by calling this:
+
 Kotlin
 ```kotlin
 HotmobReloadManager.instance.destroyPage("home")
