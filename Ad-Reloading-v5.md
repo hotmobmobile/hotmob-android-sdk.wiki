@@ -8,6 +8,17 @@ If the app has a resume Interstitial, it is required to call `loadAd(context)` o
 ### Banner Reload
 All Banners need to show when the page containing it is showing and need to hide when user is leaving that page. It is recommended to call `loadAd()` and `hide()` as follow:
 ```java
+// Kotlin
+override fun onResume() {
+    super.onResume()
+    banner.loadAd()
+}
+override fun onPause() {
+    super.onPause()
+    banner.hide()
+}
+
+// Java
 @Override
 public void onResume() {
     super.onResume();
