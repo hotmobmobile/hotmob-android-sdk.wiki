@@ -96,11 +96,9 @@ banner.destroy();
 banner.destroy();
 ```
 
-#### ListView / RecyclerView
-It is recommended that the Banner should be created and call `loadAd()` outside the list adapter as a Banner should only be called once for the whole list life no matter how the views are being recycled. The adapter should only controls the binding of the AdView so that the Banner will not be refreshed when the list child is recycled.
-##### Examples:
-* [ListView](https://github.com/hotmobmobile/hotmob-android-sdk/tree/5.0.0-beta/AndroidStudio/HotmobAndroidSDKExample/HotmobAndroidSDKExample/src/main/java/com/hotmob/android/example/scrollableview/listview)
-* [RecycleView](https://github.com/hotmobmobile/hotmob-android-sdk/tree/5.0.0-beta/AndroidStudio/HotmobAndroidSDKExample/HotmobAndroidSDKExample/src/main/java/com/hotmob/android/example/scrollableview/recycleview)
+#### RecyclerView
+
+#### ListView
 
 ## Ad Event Listener
 Both **Interstitial** and **Banner** have a bunch of events that can be listened to.
