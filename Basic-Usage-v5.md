@@ -1,11 +1,13 @@
 ## Interstitial
 ### Create an Interstitial
 To create an Interstitial instance for Interstitial control:
-```java
-// Kotlin
-val interstitial = HotmobInterstitial("IDENTIFIER", "ADCODE")
 
-// Java
+Kotlin
+```kotlin
+val interstitial = HotmobInterstitial("IDENTIFIER", "ADCODE")
+```
+Java
+```java
 HotmobInterstitial interstitial = new HotmobInterstitial("IDENTIFIER", "ADCODE");
 ```
 It is required to set a unique identifier for all Interstitial for better control of each instance.
@@ -13,11 +15,13 @@ You can change the ad code of the interstitial anytime before calling an ad requ
 
 ### Load an Interstitial
 Call `loadAd(context)` to load an Interstitial:
-```java
-// Kotlin
-interstitial.loadAd(context);
 
-// Java
+Kotlin
+```kotlin
+interstitial.loadAd(context);
+```
+Java
+```java
 interstitial.loadAd(context);
 ```
 Hotmob Interstitial will show automatically after successful ad request.
@@ -36,8 +40,9 @@ Add `HotmobBanner` in your view:
         app:adcode="AC_CODE"/>
 ```
 Or create an Banner instance by code:
-```java
-// Kotlin
+
+Kotlin
+```kotlin
 val banner = HotmobBanner(context)
 banner.identifier = "IDENTIFIER"
 banner.adCode = "ADCODE"
@@ -47,8 +52,9 @@ banner.layoutParams = ViewGroup.LayoutParams(
 )
 // Add the Banner view to the Layout holding it
 banner.bindToView(bannerContainer)
-
-// Java
+```
+Java
+```java
 HotmobBanner banner = new HotmobBanner(getContext());
 banner.setIdentifier("IDENTIFIER");
 banner.setAdCode("ADCODE");
@@ -64,11 +70,13 @@ You can change the ad code of the Banner anytime before calling an ad request.
 
 ### Load a Banner
 Call `loadAd()` to load a Banner:
-```java
-// Kotlin
-banner.loadAd();
 
-// Java
+Kotlin
+```kotlin
+banner.loadAd();
+```
+Java
+```java
 banner.loadAd();
 ```
 Hotmob Banner will show automatically after successful ad request.
@@ -77,28 +85,33 @@ Hotmob Banner will show automatically after successful ad request.
 
 ### Hide a Banner
 Call `hide()` to hide a Banner:
-```java
-// Kotlin
-banner.hide();
 
-// Java
+Kotlin
+```kotlin
+banner.hide();
+```
+Java
+```java
 banner.hide();
 ```
 A Banner needs to be hidden before loading another ad.
 
 ### Destroy a Banner
 A Banner should be destroyed together with the view holding it. Call `destroy()` to destroy a Banner:
-```java
-// Kotlin
-banner.destroy();
 
-// Java
+Kotlin
+```kotlin
+banner.destroy();
+```
+Java
+```java
 banner.destroy();
 ```
 
 ### RecyclerView
 It is recommended to separate Hotmob ad view from original item views by using `itemViewType` in RecyclerView.Adapter. The following example in Kotlin demonstrates how to add Hotmob ad into a RecyclerView.
-```java
+
+```kotlin
 class MyRecyclerViewAdapter(
     private val values: List<DummyItem>,    // Original data array
     val adMap: Map<Int, HotmobBanner>       // Map storing Hotmob Banner with position index
@@ -173,7 +186,8 @@ class MyRecyclerViewAdapter(
 
 ### ListView
 It is recommended to separate Hotmob ad view from original item views by using `itemViewType` in ArrayAdapter. The following example in Kotlin demonstrates how to add Hotmob ad into a ListView.
-```java
+
+```kotlin
 class ListItemListViewAdapter (
     context: Context,
     values: List<DummyItem>,             // Original data array
@@ -255,15 +269,17 @@ Both **Interstitial** and **Banner** have a bunch of events that can be listened
 |CLOSE_FULL_SCREEN   |Ad is closed from fullscreen mode.|
 
 You can listen to all ad events by the following code:
-```java
-// Kotlin
+
+Kotlin
+```kotlin
 interstitial.listener = object : HotmobAdListener {
     override fun onAdEvent(adEvent: HotmobAdEvent) {
         // YOUR CODE HERE
     }
 }
-
-// Java
+```
+Java
+```java
 banner.setListener(new HotmobAdListener() {
     @Override
     public void onAdEvent(@NotNull HotmobAdEvent adEvent) {
@@ -274,15 +290,17 @@ banner.setListener(new HotmobAdListener() {
 
 ### Deep Link Event
 If your application supports deep link from Hotmob ads, you can listen to those deep link clicks by the following code:
-```java
-// Kotlin
+
+Kotlin
+```kotlin
 interstitial.deepLinkListener = object : HotmobAdDeepLinkListener {
     override fun onDeepLink(deepLink: String) {
         // YOUR CODE HERE
     }
 }
-
-// Java
+```
+Java
+```java
 banner.setDeepLinkListener(new HotmobAdDeepLinkListener() {
     @Override
     public void onDeepLink(@NotNull String deepLink) {
