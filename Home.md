@@ -16,6 +16,8 @@ Starting from v5.1.0, SDK APIs are changed and no longer support the usage of **
 * [Basic Usage](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Basic-Usage-v5)
   * [Interstitial](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Basic-Usage-v5#interstitial)
   * [Banner](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Basic-Usage-v5#banner)
+    * [RecyclerView](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Basic-Usage-v5#recyclerview)
+    * [ListView](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Basic-Usage-v5#listview)
   * [Ad Event](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Basic-Usage-v5#ad-event-listener)
 * [Ad Lifecycle](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Ad-Lifecycle-v5)
 * [Ad Reloading](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Ad-Reloading-v5)
