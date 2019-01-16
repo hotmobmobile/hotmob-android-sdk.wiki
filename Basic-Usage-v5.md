@@ -96,9 +96,146 @@ banner.destroy();
 banner.destroy();
 ```
 
-#### RecyclerView
+### RecyclerView
+It is recommended to separate Hotmob ad view from original item views by using `itemViewType` in RecyclerView.Adapter. The following example in Kotlin demonstrates how to add Hotmob ad into a RecyclerView.
+```java
+class MyRecyclerViewAdapter(
+    private val values: List<DummyItem>,    // Original data array
+    val adMap: Map<Int, HotmobBanner>       // Map storing Hotmob Banner with position index
+) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {    // Use [RecyclerView.ViewHolder] to support multiple ViewHolder
 
-#### ListView
+    companion object {
+        const val NORMAL = 0    // View type, can have more if necessary
+        const val AD = 1
+    }
+
+    /**
+     * @param parent
+     * @param viewType
+     * @return RecyclerView.ViewHolder <-- Use [RecyclerView.ViewHolder] to support multiple ViewHolder
+     */
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
+        return if (viewType == AD) {
+            HotmobAdViewHolder(HotmobAdViewHolder.getAdViewHolderView(parent))  // use Hotmob HotmobAdViewHolder
+        } else {
+            val view = LayoutInflater.from(parent.context)
+                .inflate(R.layout.listitem_dummyitem, parent, false)
+            ViewHolder(view)
+        }
+    }
+
+    /**
+     * determine view type by checking ad position on adMap
+     * @param position Int
+     */
+    override fun getItemViewType(position: Int): Int {
+        return if (adMap[position] == null)
+            NORMAL
+        else
+            AD
+    }
+
+    /**
+     * Need to separate ViewHolder logic here
+     * @param holder RecyclerView.ViewHolder <-- Use [RecyclerView.ViewHolder] to support multiple ViewHolder
+     * @param position Int
+     */
+    override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
+        // calculate number of item shift by adding ads
+        var numberOfAdAbove = 0
+        adMap.keys.forEach {
+            if (it < position)
+                numberOfAdAbove++
+        }
+        val itemType = getItemViewType(position)
+
+        if (itemType == AD) {
+            (holder as HotmobAdViewHolder).putAdView(adMap[position]!!)
+        } else {
+            val item = values[position-numberOfAdAbove]
+            (holder as ListItemRecyclerViewAdapter.ViewHolder).idView.text = item.id
+            holder.contentView.text = item.content
+        }
+    }
+
+    override fun getItemCount(): Int = values.size + adMap.size
+
+    inner class ViewHolder(val view: View) : RecyclerView.ViewHolder(view) {
+        val idView: TextView = view.item_number
+        val contentView: TextView = view.content
+
+        override fun toString(): String {
+            return super.toString() + " '" + contentView.text + "'"
+        }
+    }
+}
+```
+
+### ListView
+It is recommended to separate Hotmob ad view from original item views by using `itemViewType` in ArrayAdapter. The following example in Kotlin demonstrates how to add Hotmob ad into a ListView.
+```java
+class ListItemListViewAdapter (
+    context: Context,
+    values: List<DummyItem>,             // Original data array
+    val adMap: Map<Int, HotmobBanner>    // Map storing Hotmob Banner with position index
+) : ArrayAdapter<DummyItem>(context, 0, values) {
+
+    companion object {
+        const val NORMAL = 0    // View type, can have more if necessary
+        const val AD = 1
+    }
+
+    override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
+        val viewType = getItemViewType(position)
+        var view = convertView
+        if (view == null || view.tag != viewType) {
+            view = if (viewType == AD) {
+                LayoutInflater.from(context).inflate(R.layout.hotmob_ad_viewholder, parent, false)  // use Hotmob HotmobAdViewHolder
+            } else {
+                LayoutInflater.from(context).inflate(R.layout.listitem_dummyitem, parent, false)
+            }
+            view?.tag = viewType
+        }
+        if (viewType == AD) {
+            adMap[position]?.bindToView(view as ViewGroup)
+        } else {
+            val item = getItem(position)
+            view!!.item_number.text = item!!.id
+            view.content.text = item.content
+        }
+        return view!!
+    }
+
+    override fun getItem(position: Int): DummyItem? {
+        return if (getItemViewType(position) == AD) {
+            null
+        } else {
+            // calculate number of item shift by adding ads
+            var numberOfAdAbove = 0
+            adMap.keys.forEach {
+                if (it < position)
+                    numberOfAdAbove++
+            }
+            super.getItem(position-numberOfAdAbove)
+        }
+    }
+
+    /**
+     * determine view type by checking ad position on adMap
+     * @param position Int
+     */
+    override fun getItemViewType(position: Int): Int {
+        return if (adMap[position] == null)
+            NORMAL
+        else
+            AD
+    }
+
+    override fun getCount(): Int {
+        return super.getCount() + adMap.size
+    }
+}
+```
 
 ## Ad Event Listener
 Both **Interstitial** and **Banner** have a bunch of events that can be listened to.
