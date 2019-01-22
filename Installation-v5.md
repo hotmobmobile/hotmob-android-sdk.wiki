@@ -1,6 +1,6 @@
 ## Android Studio
 
-### Add Hotmob repositories in your project gradle.
+### Add Hotmob repositories in your project gradle
 ```groovy
 repositories {
     maven {
@@ -14,10 +14,19 @@ repositories {
 ```
 You need to request for unique credentials for Hotmob repositories per application.
 
-### Import HotmobSDK dependency.
+### Import HotmobSDK dependency
 ```groovy
 dependencies {
     compile 'com.hotmob.sdk:hotmob_android_sdk:5.x.x'
+}
+```
+
+### Import Google Play Service Ads dependencies
+```groovy
+// May use the latest version
+implementation 'com.google.android.gms:play-services-base:16.1.0'
+implementation('com.google.android.gms:play-services-ads:16.0.0') {
+    exclude module: 'customtabs'
 }
 ```
 
