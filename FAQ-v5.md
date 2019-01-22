@@ -16,8 +16,33 @@ banner.setFocusableAd(false);
 ## How to mute Hotmob video ad programmatically?
 HotmobBanner has a function `muteVideo()` to mute the video ad content.
 
-## It is not accepted to show Interstitial when receiving app link / deep link from other app.
+## Can my app stop showing Interstitial when receiving app link / deep link from other app?
 Call `HotmobReloadManager.instance.disableResumeInterstitialOnce()` in `onCreate()` of the Activity receiving the deep link intent.
 
-## It is not accepted to show Interstitial when going to select photo from image gallery and go back to app.
+## Can my app stop showing Interstitial when going to select photo from image gallery and go back to app?
 Call `HotmobReloadManager.instance.disableResumeInterstitialOnce()` right before going to image gallery.
+
+## java.lang.NoClassDefFoundError: Failed resolution of: Lcom/google/android/gms/ads/identifier/AdvertisingIdClient$Info;
+This is caused by the missing of Google Play Service
+
+## How to fix dependencies warning on 'com.android.support:appcompat-v7:28.0.0'?
+```
+All com.android.support libraries must use the exact same version specification (mixing versions can lead to runtime crashes). Found versions 28.0.0, 26.1.0. Examples include com.android.support:animated-vector-drawable:28.0.0 and com.android.support:support-media-compat:26.1.0 less... (⌘F1) 
+Inspection info:There are some combinations of libraries, or tools and libraries, that are incompatible, or can lead to bugs. One such incompatibility is compiling with a version of the Android support libraries that is not the latest version (or in particular, a version lower than your targetSdkVersion).
+```
+This is caused by having different Android library versions between Android AppCompat v7 and Android Play Service.
+
+Add `'com.android.support:support-v4:28.0.0'` in the dependencies to solve the warning.
+
+```
+All com.android.support libraries must use the exact same version specification (mixing versions can lead to runtime crashes). Found versions 28.0.0, 26.1.0. Examples include com.android.support:animated-vector-drawable:28.0.0 and com.android.support:customtabs:26.1.0 less... (⌘F1) 
+Inspection info:There are some combinations of libraries, or tools and libraries, that are incompatible, or can lead to bugs. One such incompatibility is compiling with a version of the Android support libraries that is not the latest version (or in particular, a version lower than your targetSdkVersion).
+```
+This is caused by having different Android library versions between Android AppCompat v7 and Android Play Service on Ads.
+
+This can be fixed by excluding `customtabs` from Play Service Ads.
+```
+implementation('com.google.android.gms:play-services-ads:16.0.0') {
+    exclude module: 'customtabs'
+}
+```
