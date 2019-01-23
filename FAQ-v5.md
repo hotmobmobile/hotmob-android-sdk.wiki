@@ -47,14 +47,14 @@ implementation('com.google.android.gms:play-services-ads:16.0.0') {
 
 ## How to fix "Build Failed" with "can't find referenced class com.google.android.gms.xxx"?
 Add the followings in ProGuard file:
-```groovy
+```
 -keep public class com.google.android.gms.** { public *; }
 -dontwarn com.google.android.gms.**
 ```
 
 ## How to fix "Build Failed" with "okio" and "retrofit2" warnings?
 Add the followings in ProGuard file:
-```groovy
+```
 -dontwarn okio.**
 -dontwarn retrofit2.Platform$Java8
 ```
@@ -67,7 +67,7 @@ Full exception log:
 Exception while processing task java.io.IOException: java.lang.RuntimeException: java.lang.IllegalArgumentException: Value "a" is not an integer value [proguard.evaluation.value.UnknownReferenceValue]
 ```
 Add the following line to ProGuard file:
-```groovy
+```
 -optimizations !class/unboxing/enum
 ```
 Related ProGuard issue: https://sourceforge.net/p/proguard/bugs/490/
