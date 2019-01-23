@@ -61,5 +61,20 @@ class MyApplication extends Application {
 }
 ```
 
+### ProGuard
+Add the followings if Proguard is used:
+```groovy
+# Google GMS 
+-keep public class com.google.android.gms.** { public *; }
+-dontwarn com.google.android.gms.**
+
+# Retrofit2 and Okhttp3
+-dontwarn okio.**
+-dontwarn retrofit2.Platform$Java8
+
+# ProGuard bug (optional)
+-optimizations !class/unboxing/enum
+```
+
 ## Eclipse
 Eclipse implementation of Hotmob SDK is no longer supported. HotmobSDK.jar will be provided per request for Eclipse project integration.
