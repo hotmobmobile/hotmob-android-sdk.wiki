@@ -63,7 +63,7 @@ class MyApplication extends Application {
 
 ### ProGuard
 Add the followings if Proguard is used:
-```groovy
+```
 # Google GMS 
 -keep public class com.google.android.gms.** { public *; }
 -dontwarn com.google.android.gms.**
