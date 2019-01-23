@@ -63,9 +63,9 @@ Related issue on okio: https://github.com/square/okio/issues/60
 
 ## How to fix "Build Failed" with "Value "a" is not an integer value [proguard.evaluation.value.UnknownReferenceValue]"
 Full exception log:
-```
-Exception while processing task java.io.IOException: java.lang.RuntimeException: java.lang.IllegalArgumentException: Value "a" is not an integer value [proguard.evaluation.value.UnknownReferenceValue]
-```
+
+> Exception while processing task java.io.IOException: java.lang.RuntimeException: java.lang.IllegalArgumentException: Value "a" is not an integer value [proguard.evaluation.value.UnknownReferenceValue]
+
 Add the following line to ProGuard file:
 ```
 -optimizations !class/unboxing/enum
