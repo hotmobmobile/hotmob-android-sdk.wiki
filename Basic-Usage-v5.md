@@ -105,6 +105,25 @@ banner.hide();
 ```
 A Banner needs to be hidden before loading another ad.
 
+#### Hide Banner in ViewPager
+Hotmob Banner is not able to hide ad automatically inside a ViewPager as it cannot detect the real visibility when the Fragment containing it is moved out of the screen but not killed by system immediately. It is required to call `hide()` when in `setUserVisibleHint()` the Fragment is actually not viewable by user.
+
+Kotlin
+```kotlin
+override fun setUserVisibleHint(isVisibleToUser: Boolean) {
+    super.setUserVisibleHint(isVisibleToUser)
+    banner.hide()
+}
+```
+Java
+```java
+@Override
+public void setUserVisibleHint(boolean isVisibleToUser) {
+    super.setUserVisibleHint(isVisibleToUser);
+    banner.hide();
+}
+```
+
 ### Destroy a Banner
 A Banner should be destroyed together with the view holding it. Call `destroy()` to destroy a Banner:
 
