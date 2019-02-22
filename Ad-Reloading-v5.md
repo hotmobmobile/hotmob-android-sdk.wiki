@@ -1,40 +1,14 @@
 ## Basic Ad Reload Requirements
-It is recommended to use Hotmob SDK [Auto Reload](#auto-reload) for both Interstitial and Banner reload.
-The followings are guidelines to implement ad reloading manually if you cannot use SDK Auto Reload for some reason.
+Hotmob requires Banner load and reload ads with the following rules to maximise inventory:
+1. Load ad when ad space it available on screen.
+2. Hide ad when user leaves the page (change page or leave the app).
+3. Load another ad when ad space is back on screen again.
 
-### Resume Interstitial
-If the app has a resume Interstitial, it is required to call `loadAd(context)` on every app resume from background.
+**By default, Hotmob Banners control ad loading, showing and reloading itself. There is no need to implement the reload logic. The only required thing is calling `hide()` when Banner fails to hide itself in some cases like ViewPager.**
 
-### Banner Reload
-All Banners need to show when the page containing it is showing and need to hide when user is leaving that page. It is recommended to call `loadAd()` and `hide()` as follow:
+The followings are guidelines to implement ad reloading if you required to use `HotmobReloadManager` for some reason.
 
-Kotlin
-```kotlin
-override fun onResume() {
-    super.onResume()
-    banner.loadAd()
-}
-override fun onPause() {
-    super.onPause()
-    banner.hide()
-}
-```
-Java
-```java
-@Override
-public void onResume() {
-    super.onResume();
-    banner.loadAd();
-}
-@Override
-public void onPause() {
-    super.onPause();
-    banner.hide();
-}
-```
-This is only a general suggestion for normal case. Please find the best places for these lines for your own case if it is not suitable.
-
-## Auto Reload
+## Auto Reload Manager
 Hotmob SDK **HotmobReloadManager** is designed for helping application developers to do Banner and Interstitial reloading easily.
 
 ### Resume Interstitial
