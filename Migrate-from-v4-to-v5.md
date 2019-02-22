@@ -58,10 +58,6 @@ HotmobReloadManager.getInstance().setResumeInterstitial(this, interstitial)
 HotmobBanner banner = new HotmobBanner(getContext());
 banner.setIdentifier("banner");
 banner.setAdCode("ad_code");
-banner.setLayoutParams(new FrameLayout.LayoutParams(
-        ViewGroup.LayoutParams.MATCH_PARENT,    // set width here
-        ViewGroup.LayoutParams.WRAP_CONTENT
-));
 banner.bindToView(bannerLayout);
 
 HotmobReloadManager.getInstance().setAutoReload(banner, "PAGE");
