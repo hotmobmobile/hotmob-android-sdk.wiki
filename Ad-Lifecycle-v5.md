@@ -15,7 +15,8 @@
 |INIT   |Controller initialised without any ad|LOADING: call `.loadAd()`|
 |LOADING|Controller is making ad request|LOADED: ad request is done<br />NO_AD: no ad returns|
 |LOADED |Controller receives an ad and is going to show it|SHOWING: the ad is rendered and shows on screen in a form of a View|
-|SHOWING|The ad is on screen|HIDDEN: when user closes the Banner, call `.hide()` or is closed by auto-reload|
+|SHOWING|The ad is on screen|CLOSE_BY_USER: when user closes the Banner, HIDDEN: call `.hide()` or is closed by auto-reload|
+|CLOSE_BY_USER|The ad is closed by user tapping on the close button|HIDDEN: call `.hide()` or is closed by auto-reload|
 |HIDDEN |The ad is closed|LOADING: call `.loadAd()`|
 |NO_AD  |No ad returns|HIDDEN: call `.hide()`|
 |DESTROY|Controller is destroyed and cannot be used again||
