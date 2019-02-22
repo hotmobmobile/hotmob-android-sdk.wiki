@@ -115,10 +115,6 @@ public void onResume() {
 ```
 > If there are multiple Fragments actively showing on screen, resuming app may trigger unexpected ordering of `onResume()` call of those Fragments and result in wrong Banner reloaded. In this case, `setCurrentPage()` should not be put in `onResume()`.
 
-
-#### ListView / RecycleView
-It is recommended to create a Banner and set it to auto reload before putting the Banner view to list adapter. Please take a look at the [suggested implementation](https://github.com/hotmobmobile/hotmob-android-sdk/tree/5.0.0-beta/AndroidStudio/HotmobAndroidSDKExample/HotmobAndroidSDKExample/src/main/java/com/hotmob/android/example/autoreload/recycleview).
-
 #### Disable Auto Reload
 You can disable SDK auto reload anytime by calling this:
 
