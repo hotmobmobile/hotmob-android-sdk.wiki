@@ -13,8 +13,23 @@ HotmobInterstitial interstitial = new HotmobInterstitial("IDENTIFIER", "ADCODE")
 It is required to set a unique identifier for all Interstitial for better control of each instance.
 You can change the ad code of the interstitial anytime before calling an ad request.
 
+### Set Resume Interstitial
+To make an Interstitial appear automatically when app launch or app resume:
+Kotlin
+```kotlin
+val interstitial = HotmobInterstitial("IDENTIFIER", "ADCODE")
+HotmobReloadManager.instance.setResumeInterstitial(context, interstitial)
+```
+Java
+```java
+HotmobInterstitial interstitial = new HotmobInterstitial("IDENTIFIER", "ADCODE");
+HotmobReloadManager.getInstance().setResumeInterstitial(context, interstitial);
+```
+
+> See more for Hotmob SDK auto-reload function for resume Interstitial: [**Auto Reload**](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Ad-Reloading-v5#auto-reload).
+
 ### Load an Interstitial
-Call `loadAd(context)` to load an Interstitial:
+If you need to load an interstitial, call `loadAd(context)` to load an Interstitial:
 
 Kotlin
 ```kotlin
@@ -26,8 +41,6 @@ interstitial.loadAd(context);
 ```
 Hotmob Interstitial will show automatically after successful ad request.
 The same Interstitial cannot be loaded again before it is closed by user.
-
-> If you want to use Hotmob SDK auto-reload function for resume Interstitial, please read section [**Auto Reload**](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Ad-Reloading-v5#auto-reload).
 
 ## Banner
 ### Create a Banner
@@ -61,7 +74,9 @@ It is required to set a unique identifier for all Banner for better control of e
 You can change the ad code of the Banner anytime before calling an ad request.
 
 ### Load a Banner
-Call `loadAd()` to load a Banner:
+By default, Hotmob Banner shall control ad loading and showing itself. There is no need to do the followings.
+
+If you need to load a banner, call `loadAd()` to load a Banner:
 
 Kotlin
 ```kotlin
@@ -76,6 +91,8 @@ Hotmob Banner will show automatically after successful ad request.
 > If you want to use Hotmob SDK auto-reload function for Banner reload, please read section [**Auto Reload**](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Ad-Reloading-v5#auto-reload).
 
 ### Hide a Banner
+By default, Hotmob Banner shall control ad loading and showing itself. But there is some cases (e.g. ViewPager) that the Banner cannot reload ad itself. That Banner needs to be hidden when the page it belongs leaves the screen.
+
 Call `hide()` to hide a Banner:
 
 Kotlin
