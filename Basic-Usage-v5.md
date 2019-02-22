@@ -46,10 +46,6 @@ Kotlin
 val banner = HotmobBanner(context)
 banner.identifier = "IDENTIFIER"
 banner.adCode = "ADCODE"
-banner.layoutParams = ViewGroup.LayoutParams(
-    ViewGroup.LayoutParams.MATCH_PARENT,    // set width here
-    ViewGroup.LayoutParams.WRAP_CONTENT
-)
 // Add the Banner view to the Layout holding it
 banner.bindToView(bannerContainer)
 ```
@@ -58,10 +54,6 @@ Java
 HotmobBanner banner = new HotmobBanner(getContext());
 banner.setIdentifier("IDENTIFIER");
 banner.setAdCode("ADCODE");
-banner.setLayoutParams(new ViewGroup.LayoutParams(
-        ViewGroup.LayoutParams.MATCH_PARENT,    // set width here
-        ViewGroup.LayoutParams.WRAP_CONTENT
-));
 // Add the Banner view to the Layout holding it
 banner.bindToView(bannerContainer);
 ```
