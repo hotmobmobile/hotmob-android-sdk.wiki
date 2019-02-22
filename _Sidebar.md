@@ -1,4 +1,4 @@
-#### Hotmob Android SDK v5 (Upcoming)
+#### Hotmob Android SDK v5
 * [Installation](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Installation-v5)
 * [Basic Usage](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Basic-Usage-v5)
   * [Interstitial](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Basic-Usage-v5#interstitial)
