@@ -73,6 +73,10 @@ banner.bindToView(bannerContainer);
 It is required to set a unique identifier for all Banner for better control of each instance.
 You can change the ad code of the Banner anytime before calling an ad request.
 
+_**It is recommended to insert Banners to each individual page instead of using one Banner instance across different pages.**_
+
+_**The latter breaks SDK's reload handling and you will need to implement Banner reload logic on your own. It is hard to maintain the code and Hotmob Technical Team cannot provide any useful support on your own code.**_
+
 ### Load a Banner
 By default, Hotmob Banner shall control ad loading and showing itself. There is no need to do the followings.
 
