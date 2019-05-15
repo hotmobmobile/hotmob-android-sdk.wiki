@@ -76,6 +76,7 @@ Related ProGuard issue: https://sourceforge.net/p/proguard/bugs/490/
 The latest Android Studio 3.4 enables the new code shrinker R8. There is a known issue related to R8 when:
 * minifyEnabled = true
 * Release mode (when building signed APK)
+
 With the above situation R8 will remove Hotmob SDK data model interface for GSON parser and result in null value when retrieving the value for advertising, and cause NPE.
 
 To fix it, add the following line in your project ProGuard file:
