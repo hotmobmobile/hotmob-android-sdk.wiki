@@ -71,3 +71,15 @@ Add the following line to ProGuard file:
 -optimizations !class/unboxing/enum
 ```
 Related ProGuard issue: https://sourceforge.net/p/proguard/bugs/490/
+
+## How to fix app crash by NullPointerException when using latest Android Studio 3.4?
+The latest Android Studio 3.4 enables the new code shrinker R8. There is a known issue related to R8 when:
+* minifyEnabled = true
+* Release mode (when building signed APK)
+With the above situation R8 will remove Hotmob SDK data model interface for GSON parser and result in null value when retrieving the value for advertising, and cause NPE.
+
+To fix it, add the following line in your project ProGuard file:
+```
+# Keep all things of data model classes
+-keep public class com.hotmob.sdk.model.** { *; }
+```
