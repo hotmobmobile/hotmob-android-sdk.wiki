@@ -60,7 +60,7 @@ HotmobReloadManager.getInstance().disableResumeInterstitial();
 HotmobReloadManager.getInstance().enableResumeInterstitial();   // remember to enable back when finished
 ```
 
-### Banner Auto Reload
+### Banner Auto Reload (Old Feature)
 It is very easy to set up Banner auto reload environment now. It is only required to match a Banner with a "Page" and update SDK the current "Page".
 It is free to define a "Page" in any form: Activity, Fragment, String or any Object.
 
