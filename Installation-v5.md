@@ -17,7 +17,7 @@ You need to request for unique credentials for Hotmob repositories per applicati
 ### Import HotmobSDK dependency
 ```groovy
 dependencies {
-    compile 'com.hotmob.sdk:hotmob_android_sdk:5.x.x'
+    implementation 'com.hotmob.sdk:hotmob_android_sdk:5.x.x'
 }
 ```
 
