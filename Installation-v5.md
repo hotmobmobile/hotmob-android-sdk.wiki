@@ -55,7 +55,7 @@ Java
 ```java
 class MyApplication extends Application {
     public void onCreate() {
-        new HotmobSDKApplication().onCreate(this)
+        new HotmobSDKApplication().onCreate(this);
         HotmobSettingsManager.setDebug(true);    // Optional for debug
     }
 }
