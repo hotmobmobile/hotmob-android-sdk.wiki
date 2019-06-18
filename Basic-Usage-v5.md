@@ -33,7 +33,7 @@ If you need to load an interstitial, call `loadAd(context)` to load an Interstit
 
 Kotlin
 ```kotlin
-interstitial.loadAd(context);
+interstitial.loadAd(context)
 ```
 Java
 ```java
@@ -84,7 +84,7 @@ If you need to load a banner, call `loadAd()` to load a Banner:
 
 Kotlin
 ```kotlin
-banner.loadAd();
+banner.loadAd()
 ```
 Java
 ```java
@@ -101,7 +101,7 @@ Call `hide()` to hide a Banner:
 
 Kotlin
 ```kotlin
-banner.hide();
+banner.hide()
 ```
 Java
 ```java
@@ -133,11 +133,25 @@ A Banner should be destroyed together with the view holding it. Call `destroy()`
 
 Kotlin
 ```kotlin
-banner.destroy();
+banner.destroy()
 ```
 Java
 ```java
 banner.destroy();
+```
+
+### Animation
+Starting from v5.1.3, Hotmob Banners supports having expand and collapse animation when showing and hiding.
+
+To enable this feature, add `app:animated="true"` to Banners in XML or add the following line:
+
+Kotlin
+```kotlin
+banner.animated = true
+```
+Java
+```java
+banner.setAnimated(true);
 ```
 
 ### RecyclerView
@@ -281,6 +295,58 @@ class ListItemListViewAdapter (
         return super.getCount() + adMap.size
     }
 }
+```
+
+## Scrollers
+Starting from v5.1.3 Banners can be set to support scroller ad. This feature supports only Android 6 (API 23) or above due to performance issue.
+
+### Header Scroller and Interscroller
+Banners on scrollable view (e.g. ListView, RecyclerView, ScrollableView) can be set to support display behaviour as a Header Scroller or an Interscroller. If a Banner is set to support Scrollers, it will display a scroller ad with the corresponding behaviour. If not, that ad will be displayed as normal Banner. Normal Banners are not affected by this settings.
+
+#### RecyclerView
+Set the RecyclerView holding the Banner to the Banner's scrollable parent.
+
+Kotlin
+```kotlin
+banner.scrollableParent = myRecyclerView
+```
+Java
+```java
+banner.setScrollableParent(myRecyclerView);
+```
+
+#### ListView and ScrollableView
+Set the RecyclerView holding the Banner to the Banner's scrollable parent, as well as adding `banner.onScrolled()` to your list OnScrollListener. There are many ways to set scrolling listener to ListView and ScrollableView. One is shown below as an example:
+
+Kotlin
+```kotlin
+myRecyclerView.setOnScrollListener(object : AbsListView.OnScrollListener {
+    override fun onScroll(
+        view: AbsListView?, 
+        firstVisibleItem: Int, 
+        visibleItemCount: Int,
+        totalItemCount: Int
+    ) {
+        banner.onScrolled()
+    }
+
+    override fun onScrollStateChanged(view: AbsListView?, scrollState: Int) {
+    }
+})
+```
+
+#### Performance
+Scroller behaviours are done by Animation on each pixel change of the scrolling action, your app may become slower. It is recommended to test on this feature well on performance as well as layout issue.
+
+If you need to filter out more low spec devices for better app performance, you can set by:
+
+Kotlin
+```kotlin
+banner.supportScroller = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
+```
+Java
+```java
+banner.setSupportScroller(Build.VERSION.SDK_INT >= Build.VERSION_CODES.O);
 ```
 
 ## Ad Event Listener
