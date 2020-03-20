@@ -24,6 +24,7 @@ Starting from v5.1.0, SDK APIs are changed and no longer support the usage of **
 * [Ad Lifecycle](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Ad-Lifecycle-v5)
 * [Ad Reloading](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Ad-Reloading-v5)
   * [Special Cases](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Special-Cases-Handling-v5)
+  * [Google AdEx Adaption](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Google-AdEx-Adaption)
 * [Data Collection](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Data-Collection-v5)
 * [Location Collection](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Location-Collection-v5)
 * [Support Google Ad](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Support-Google-Ad)
