@@ -14,19 +14,19 @@ In all change page actions that can show an Interstitial before changing page, a
 HotmobReloadManager.instance.showPreloadInterstitial(context, "KEY") { event ->
     when (event) {
         ShowPreloadedAdEvent.SHOW -> {
-            
+            // Interstitial is going to show. Normally do nothing.
         }
         ShowPreloadedAdEvent.SHOWING -> {
-            
+            // Interstitial is showing, it is for preventing extra call of showPreloadInterstitial() in a short time. Normally do nothing.
         }
         ShowPreloadedAdEvent.FAIL -> {
-            
+            // Interstitial fails to show due to some internal error. Start changing page.
         }
         ShowPreloadedAdEvent.NO_AD -> {
-            
+            // No Interstitial is going to show. Start changing page.
         }
         ShowPreloadedAdEvent.HIDE -> {
-            
+            // The Interstitial is closed. Start changing page.
         }
     }
 }
