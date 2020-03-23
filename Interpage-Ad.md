@@ -4,7 +4,7 @@ class MainApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         HotmobSDKApplication().onCreate(this)
-        HotmobReloadManager.instance.setPreloadInterstitial(this, "IDENTIFIER", "AD_CODE")
+        HotmobReloadManager.instance.setPreloadInterstitial("IDENTIFIER", "AD_CODE")
     }
 }
 ```
