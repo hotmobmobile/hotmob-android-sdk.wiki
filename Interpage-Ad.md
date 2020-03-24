@@ -31,4 +31,7 @@ HotmobReloadManager.instance.showPreloadInterstitial(context, "IDENTIFIER") { ev
     }
 }
 ```
+
+For detail demonstration please read [Preload Demo MainFragment.kt](https://github.com/hotmobmobile/hotmob-android-sdk/blob/master/AndroidStudio/HotmobSDKShowcase/preloaddemo/src/main/java/com/hotmob/preloaddemo/MainFragment.kt)
+
 > There is a settings on Interpage Interstitial frequency per page change. Please contact us for customizing your own value.
