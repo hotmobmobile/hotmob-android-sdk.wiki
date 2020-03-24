@@ -31,3 +31,4 @@ HotmobReloadManager.instance.showPreloadInterstitial(context, "IDENTIFIER") { ev
     }
 }
 ```
+> There is a settings on Interpage Interstitial frequency per page change. Please contact us for customizing your own value.
