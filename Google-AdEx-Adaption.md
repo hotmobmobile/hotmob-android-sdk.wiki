@@ -57,6 +57,8 @@ override fun onAdEvent(adEvent: HotmobAdEvent) {
 }
 ```
 
+For detail demonstration please read [Preload Demo SplashActivity.kt](https://github.com/hotmobmobile/hotmob-android-sdk/blob/master/AndroidStudio/HotmobSDKShowcase/preloaddemo/src/main/java/com/hotmob/preloaddemo/SplashActivity.kt)
+
 ## Resume Interstitial
 As the Launch App Interstitial is now done without `HotmobReloadManager`, `setResumeInterstitial()` is needed to move to the main content page Activity and be changed as follow:
 ```kotlin
