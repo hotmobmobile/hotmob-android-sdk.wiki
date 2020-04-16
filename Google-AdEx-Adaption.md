@@ -4,6 +4,11 @@ In order to adapt to [Google Ad's rules and regulation on Interstitial](https://
 ## Preloading Launch App Interstitial
 There must be a loading page before the main content of the app when launching it. The new flow is the Launch App Interstitial must be shown before switching to the main content to avoid user tabbing the ad accidentally.
 
+Add the following line after `HotmobSDKApplication().onCreate()`.
+```kotlin
+HotmobReloadManager.instance.doNotHandleLaunchAppInterstitial()
+```
+
 In the loading screen Activity, create an Interstitial without putting it in `HotmobReloadManager`:
 ```kotlin
 // add 3rd argument "false" to stop Interstitial from showing immediately after loading
