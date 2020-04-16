@@ -11,7 +11,7 @@ class MainApplication : Application() {
 
 In all change page actions that can show an Interstitial before changing page, add the following code to call for showing Preload Interstitial:
 ```kotlin
-HotmobReloadManager.instance.showPreloadInterstitial(context, "IDENTIFIER") { event ->
+HotmobReloadManager.instance.showPreloadInterstitial(context, "IDENTIFIER") { event, deeplink ->
     when (event) {
         ShowPreloadedAdEvent.SHOW -> {
             // Interstitial is going to show. Normally do nothing.
@@ -27,6 +27,9 @@ HotmobReloadManager.instance.showPreloadInterstitial(context, "IDENTIFIER") { ev
         }
         ShowPreloadedAdEvent.HIDE -> {
             // The Interstitial is closed. Start changing page.
+        }
+        ShowPreloadedAdEvent.DEEP_LINK -> {
+            // Jump to the deep link here if your app support Hotmob internal ads
         }
     }
 }
