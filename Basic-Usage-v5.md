@@ -41,6 +41,7 @@ interstitial.loadAd(context);
 ```
 Hotmob Interstitial will show automatically after successful ad request.
 The same Interstitial cannot be loaded again before it is closed by user.
+> Call `interstitial.loadAd(context, false)` to not calling Google Ad from this ad call.
 
 ## Banner
 ### Create a Banner
