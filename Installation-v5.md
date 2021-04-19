@@ -35,6 +35,21 @@ compileOptions {
 implementation 'com.google.android.gms:play-services-ads:20.0.0'
 ```
 
+Add the following Meta-data inside `<application>` in AndroidManifest.xml
+```xml
+<meta-data
+    android:name="com.google.android.gms.ads.AD_MANAGER_APP"
+    android:value="true"/>
+```
+
+If you have an AdMob aacount, add these lines:
+```xml
+<!-- Sample AdMob App ID: ca-app-pub-3940256099942544~3347511713 -->
+<meta-data
+    android:name="com.google.android.gms.ads.APPLICATION_ID"
+    android:value="YOUR_ADMOB_APP_ID"/>
+```
+
 ### Required Permission
 Hotmob SDK requires the following permissions:
 ```xml
