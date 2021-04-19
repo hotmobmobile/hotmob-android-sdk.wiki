@@ -17,17 +17,14 @@ You need to request for unique credentials for Hotmob repositories per applicati
 ### Import HotmobSDK dependency
 ```groovy
 dependencies {
-    implementation 'com.hotmob.sdk:hotmob_android_sdk:5.1.2'
+    implementation 'com.hotmob.sdk:hotmob_android_sdk:5.4.0'
 }
 ```
 
 ### Import Google Play Service Ads dependencies
 ```groovy
 // May use the latest version
-implementation 'com.google.android.gms:play-services-base:16.1.0'
-implementation('com.google.android.gms:play-services-ads:16.0.0') {
-    exclude module: 'customtabs'
-}
+implementation 'com.google.android.gms:play-services-ads:20.0.0'
 ```
 
 ### Required Permission
