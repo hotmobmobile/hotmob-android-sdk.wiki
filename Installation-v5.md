@@ -21,6 +21,14 @@ dependencies {
 }
 ```
 
+### Add Compile Options
+```groovy
+compileOptions {
+    sourceCompatibility JavaVersion.VERSION_1_8
+    targetCompatibility JavaVersion.VERSION_1_8
+}
+```
+
 ### Import Google Play Service Ads dependencies
 ```groovy
 // May use the latest version
