@@ -221,8 +221,9 @@ class MyRecyclerViewAdapter(
     override fun getItemCount(): Int = values.size + adMap.size
 
     inner class ViewHolder(val view: View) : RecyclerView.ViewHolder(view) {
-        val idView: TextView = view.item_number
-        val contentView: TextView = view.content
+        private val binding = ListitemDummyitemBinding.bind(view)
+        val idView: TextView = binding.itemNumber
+        val contentView: TextView = binding.content
 
         override fun toString(): String {
             return super.toString() + " '" + contentView.text + "'"
@@ -261,8 +262,9 @@ class ListItemListViewAdapter (
             adMap[position]?.bindToView(view as ViewGroup)
         } else {
             val item = getItem(position)
-            view!!.item_number.text = item!!.id
-            view.content.text = item.content
+            val binding = ListitemDummyitemBinding.bind(view!!)
+            binding.itemNumber.text = item!!.id
+            binding.content.text = item.content
         }
         return view!!
     }
