@@ -4,7 +4,7 @@
 
 ### HotmobVASTUrlBuilder(Context, AdProfile, Duration, CustomParams)
 Initialise a HotmobVASTUrlBuilder object.
-* AdProfile - the Profile Name to be given
+* AdProfile - the provided Profile Name
 * Duration - the video duration in minutes
 * CustomParams - the custom parameters if any
 
