@@ -15,6 +15,7 @@
   * [Interpage Ad](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Interpage-Ad)
 * [Data Collection](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Data-Collection-v5)
 * [Location Collection](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Location-Collection-v5)
+* [VAST URL](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/VAST-URL)
 * [Support Google Ad](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Support-Google-Ad)
 * [Migrate from v4 to v5](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Migrate-from-v4-to-v5)
 * [Migrate from v5.0.0-beta](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Migrate-from-v5.0.0-beta)
