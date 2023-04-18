@@ -414,7 +414,7 @@ banner.setDeepLinkListener(new HotmobAdDeepLinkListener() {
 For supporting interactive ad, you need to add a call back function of HotmobAdEvent.SHOW event to prevent parent view gesture event. Below is an example in Kotlin when the ad is placed in ListView :
 
 ```kotlin
-interstitial.listener = object : HotmobAdListener {
+banner.listener = object : HotmobAdListener {
     override fun onAdEvent(adEvent: HotmobAdEvent) {
         when (adEvent) {
             HotmobAdEvent.SHOW -> {
