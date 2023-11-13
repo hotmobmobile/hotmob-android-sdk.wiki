@@ -355,19 +355,19 @@ banner.setSupportScroller(Build.VERSION.SDK_INT >= Build.VERSION_CODES.O);
 ## Ad Event Listener
 Both **Interstitial** and **Banner** have a bunch of events that can be listened to.
 
-|Event               |Description|
-|--------------------|-----------|
-|START_LOADING       |Ad starts loading.|
-|LOADED              |Ad is loaded and is ready to show.|
-|NO_AD               |Ad request returns no ad or error has occurred and the ad will not show.|
-|SHOW                |Ad is showing on screen.|
-|HIDE                |Ad is hidden or closed by user.|
-|CLICK               |Ad is clicked by user.|
-|VIDEO_MUTE          |The video ad has turn the volume off.|
-|VIDEO_UNMUTE        |The video ad has turn the volume on.|
-|RESIZE              |Ad view has changed its size.|
-|FULL_SCREEN         |Ad is expanding to fullscreen mode.|
-|CLOSE_FULL_SCREEN   |Ad is closed from fullscreen mode.|
+| Event             | Description                              |
+| ----------------- | ---------------------------------------- |
+| START_LOADING     | Ad starts loading.                       |
+| LOADED            | Ad is loaded and is ready to show.       |
+| NO_AD             | Ad request returns no ad or error has occurred and the ad will not show. |
+| SHOW              | Ad is showing on screen.                 |
+| HIDE              | Ad is hidden or closed by user.          |
+| CLICK             | Ad is clicked by user.                   |
+| VIDEO_MUTE        | The video ad has turn the volume off.    |
+| VIDEO_UNMUTE      | The video ad has turn the volume on.     |
+| RESIZE            | Ad view has changed its size.            |
+| FULL_SCREEN       | Ad is expanding to fullscreen mode.      |
+| CLOSE_FULL_SCREEN | Ad is closed from fullscreen mode.       |
 
 You can listen to all ad events by the following code:
 
@@ -410,24 +410,3 @@ banner.setDeepLinkListener(new HotmobAdDeepLinkListener() {
 });
 ```
 
-### Interactive Ad Handling
-For supporting interactive ad, you need to add a call back function of HotmobAdEvent.SHOW event to prevent parent view gesture event. Below is an example in Kotlin when the ad is placed in ListView :
-
-```kotlin
-banner.listener = object : HotmobAdListener {
-    override fun onAdEvent(adEvent: HotmobAdEvent) {
-        when (adEvent) {
-            HotmobAdEvent.SHOW -> {
-                val adWebView: WebView = listView?.findViewById(R.id.HTMLWebView)
-                adWebView.setOnTouchListener(object : View.OnTouchListener {
-                    override fun onTouch(v: View?, event: MotionEvent?): Boolean {
-                        listView?.requestDisallowInterceptTouchEvent(true)
-                        return false
-                    }
-                })
-            }
-            else -> return
-        }
-    }
-}
-```
