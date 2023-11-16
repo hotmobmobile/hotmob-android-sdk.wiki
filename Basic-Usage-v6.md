@@ -157,7 +157,7 @@ banner.destroy();
 ```
 
 ### Animation
-Starting from v5.1.3, Hotmob Banners supports having expand and collapse animation when showing and hiding.
+Hotmob Banners supports having expand and collapse animation when showing and hiding.
 
 To enable this feature, add `app:animated="true"` to Banners in XML or add the following line:
 
