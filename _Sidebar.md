@@ -11,16 +11,17 @@
   - [Ad Event](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Basic-Usage-v6#ad-event-listener)
   - [Floating Banner](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Basic-Usage-v6#floating-banner)
 - [Ad Lifecycle](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Ad-Lifecycle)
-- [Ad Reloading](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Ad-Reloading-v5)
-  - [Special Cases](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Special-Cases-Handling-v5)
+- [Ad Reloading](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Ad-Reloading)
+  - [Special Cases](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Special-Cases-Handling)
   - [Google AdEx Adaption](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Google-AdEx-Adaption)
   - [Interpage Ad](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Interpage-Ad)
-- [Data Collection](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Data-Collection-v5)
-- [Location Collection](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Location-Collection-v5)
+- [Data Collection](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Data-Collection)
+- [Location Collection](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Location-Collection)
 - [VAST URL](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/VAST-URL)
 - [Support Google Ad](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Support-Google-Ad)
 - [Migrate from v5 to v6](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Migrate-from-v5-to-v6)
-- [Debugging](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Debugging-v5)
+- [Debugging](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Debugging)
+- [Release Note v6](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Release-Note-v6)
 
 #### Hotmob Android SDK v5
 
