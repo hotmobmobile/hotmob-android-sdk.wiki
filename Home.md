@@ -4,6 +4,10 @@ Visit http://www.hot-mob.com/ for more details.
 
 ## SDK v6
 
+Latest Version
+
+**6.0.1**
+
 The latest version of Hotmob Android SDK, includes new banner fotmat - Floating Bannner, libraries version upgrade, a bunch of bug fixes, performance improvements and error handling.
 
 ### Compatibility
@@ -14,6 +18,7 @@ The latest version of Hotmob Android SDK, includes new banner fotmat - Floating 
 ### Integration
 
 - [Installation](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Installation-v6)
+- [Installation without google ads sdk](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Installation-v6-without-google)
 - [Basic Usage](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Basic-Usage-v6)
   - [Interstitial](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Basic-Usage-v6#interstitial)
   - [Banner](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Basic-Usage-v6#banner)

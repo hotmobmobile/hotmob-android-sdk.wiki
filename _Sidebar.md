@@ -1,6 +1,7 @@
 #### Hotmob Android SDK v6
 
 - [Installation](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Installation-v6)
+- [Installation without google ads sdk](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Installation-v6-without-google)
 - [Basic Usage](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Basic-Usage-v6)
   - [Interstitial](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Basic-Usage-v6#interstitial)
   - [Banner](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Basic-Usage-v6#banner)
