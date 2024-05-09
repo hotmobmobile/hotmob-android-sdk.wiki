@@ -77,7 +77,8 @@ class MyApplication extends Application {
 }
 ```
 ### Mute Google Ads
-Put this line in your application if you want to default mute the google ads:
+Put this line in your application if you want to default mute the google ads.
+Ref.:https://developers.google.com/admob/android/global-settings
 
 Kotlin
 ```kotlin
