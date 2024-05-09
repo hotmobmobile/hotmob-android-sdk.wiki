@@ -76,7 +76,32 @@ class MyApplication extends Application {
     }
 }
 ```
+### Mute Google Ads
+Put this line in your application if you want to default mute the google ads:
 
+Kotlin
+```kotlin
+class MyApplication : Application() {
+    override fun onCreate() {
+        super.onCreate()
+        HotmobSDKApplication().onCreate(this)
+        HotmobSettingsManager.debug = true       // Optional for debug
+
+        MobileAds.setAppMuted(true)
+    }
+}
+```
+Java
+```java
+class MyApplication extends Application {
+    public void onCreate() {
+        new HotmobSDKApplication().onCreate(this);
+        HotmobSettingsManager.setDebug(true);    // Optional for debug
+
+        MobileAds.setAppMuted(true)
+    }
+}
+```
 ### ProGuard
 Add the followings if Proguard is used:
 ```
