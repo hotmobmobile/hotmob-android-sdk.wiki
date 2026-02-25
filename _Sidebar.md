@@ -1,3 +1,7 @@
+#### Hotmob Android SDK v6.0.3
+
+- [Release Note](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Release-Note-v6.0.3)
+
 #### Hotmob Android SDK v6
 
 - [Installation](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Installation-v6)
